@@ -30,10 +30,10 @@ Afterwards:
 
 Open Codex from step 1 (desktop app or `codex` in the terminal; any other AI tool that passed the test in step 1 works too), copy the message below, **fill in your details**, and send it:
 
-<Copy id="prompt" title="Message for the AI" code={`Please configure my new server with the "xiaoxiaodong VPS" setup.
+<Copy id="prompt" title="Message for the AI" code={`Please configure my new server with the "airali VPS" setup.
 
-Setup: https://github.com/nevertoday/xiaoxiaodong-vps
-Download the project first, read skills/xiaoxiaodong-vps/SKILL.md in full,
+Setup: https://github.com/rali-ai/airali-vps
+Download the project first, read skills/airali-vps/SKILL.md in full,
 and follow its steps and rules strictly, using the project's scripts for deployment and verification.
 If you can't run commands on my computer, tell me so directly instead of having me type commands one by one.
 Please talk to me in English and save the login file in English.
@@ -71,7 +71,7 @@ Usually about 10 minutes. The AI works stage by stage and reports progress: base
 
 If something goes wrong, the AI fixes it using the setup's troubleshooting notes and reruns that stage. You only answer its questions.
 
-If the AI can't download the project, [download the ZIP](https://github.com/nevertoday/xiaoxiaodong-vps/archive/refs/heads/main.zip) yourself, unzip it, and add "the project is already at: folder path" to the message.
+If the AI can't download the project, [download the ZIP](https://github.com/rali-ai/airali-vps/archive/refs/heads/main.zip) yourself, unzip it, and add "the project is already at: folder path" to the message.
 
 </div>
 <div slot="manual">
@@ -92,13 +92,13 @@ Copy a command in, press Enter and wait for it to finish. A new line ending in `
 Each block below: copy → paste into the terminal → Enter → wait for it to finish, then the next. **Replace `your-IP` and `bwg` with your own.**
 
 <Callout type="warn" title="Use one terminal window throughout">
-The later commands run inside the folder you entered in "Download the setup" and use the `R=…` variable. If you close the terminal midway, reopen it and first run <Cmd c="cd xiaoxiaodong-vps/skills/xiaoxiaodong-vps" /> and <Cmd c="R=scripts/local/remote.sh" />, then continue.
+The later commands run inside the folder you entered in "Download the setup" and use the `R=…` variable. If you close the terminal midway, reopen it and first run <Cmd c="cd airali-vps/skills/airali-vps" /> and <Cmd c="R=scripts/local/remote.sh" />, then continue.
 </Callout>
 
 ### 1. Download the setup
 
-<Copy id="m-clone" lang="bash" title="Download and enter the folder" code={`git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
-cd xiaoxiaodong-vps/skills/xiaoxiaodong-vps`} />
+<Copy id="m-clone" lang="bash" title="Download and enter the folder" code={`git clone https://github.com/rali-ai/airali-vps.git
+cd airali-vps/skills/airali-vps`} />
 
 The first time you use `git` on a Mac, a pop-up may offer to install the "command line developer tools". Install them, then run the command again.
 
@@ -136,7 +136,7 @@ bash $R bwg maint`} />
 Each stage ends with `xxx 完成` ("xxx done"), e.g. `cert 完成`. Apps show traffic against 1000 GB a month by default, with the reset day worked out from the provisioning date. If your plan differs, add `--quota-gb QUOTA --reset-day DAY` to the end of the `init` line (e.g. `--quota-gb 500 --reset-day 1`). On a BandwagonHost server you can instead run `bash $R bwg kiwivm --veid VEID --key-file FILE-CONTAINING-THE-KEY` after `sub`, and the quota, usage and reset day come straight from its dashboard — see [Traffic](/en/howto/traffic-and-ip/).
 
 <Callout type="warn" title="If you see 停止： (stopped)">
-When a stage stops, it prints `停止：` ("stopped:") and a reason. Fix the cause and **rerun the same stage** — every stage can be run again. Common causes and fixes: [troubleshooting notes](https://github.com/nevertoday/xiaoxiaodong-vps/blob/main/skills/xiaoxiaodong-vps/references/troubleshooting.md) (in Chinese).
+When a stage stops, it prints `停止：` ("stopped:") and a reason. Fix the cause and **rerun the same stage** — every stage can be run again. Common causes and fixes: [troubleshooting notes](https://github.com/rali-ai/airali-vps/blob/main/skills/airali-vps/references/troubleshooting.md) (in Chinese).
 </Callout>
 
 ### 5. Verify and save the login info

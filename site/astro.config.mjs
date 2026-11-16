@@ -1,10 +1,10 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 
-// 小小东 VPS 教程站：静态构建，界面全部用 xxd-ui-kit（public/xxd/ 里的一份，见 scripts/sync-xxd.mjs）。
-// 主站 https://vps.xiaoxiaodong.ai 部署在根路径；GitHub Pages 备用地址用 SITE_URL / BASE_PATH 构建到子路径
+// airali VPS 教程站：静态构建，界面全部用 xxd-ui-kit（public/xxd/ 里的一份，见 scripts/sync-xxd.mjs）。
+// VPS 正式站点部署在根路径；GitHub Pages 备用地址用 SITE_URL / BASE_PATH 构建到子路径。
 // （组件里的链接走 data/nav.js 的 link()，正文里手写的 /xxx 链接由 scripts/base-links.mjs 在构建后补前缀）。
-const site = process.env.SITE_URL || "https://vps.xiaoxiaodong.ai";
+const site = process.env.SITE_URL || "https://airali.me";
 const base = process.env.BASE_PATH || "/";
 export default defineConfig({
   site,

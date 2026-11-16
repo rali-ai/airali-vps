@@ -1,12 +1,12 @@
-# 小小东 VPS
+# airali VPS
 
 **中文** · [English](./README.en.md) · [한국어](./README.ko.md) · [日本語](./README.ja.md) · [العربية](./README.ar.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [Русский](./README.ru.md) · [Deutsch](./README.de.md) · [Português](./README.pt.md)
 
 出差到上网不方便的国家，也能正常用常用的网站和 AI 工具。
 
-<a href="https://vps.xiaoxiaodong.ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-zh-dark.svg"><img src="docs/readme/button-zh-light.svg" alt="打开图文教程 · vps.xiaoxiaodong.ai"></picture></a>
+<a href="https://airali.me/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-zh-dark.svg"><img src="docs/readme/button-zh-light.svg" alt="打开图文教程 · airali-vps"></picture></a>
 
-**图文教程网站：<https://vps.xiaoxiaodong.ai>**（从买服务器到用上，一步一步讲；还有 How-to、名词解释和常见问题。打不开时用备用地址 <https://nevertoday.github.io/xiaoxiaodong-vps/>。英文版：<https://vps.xiaoxiaodong.ai/en/>）
+**图文教程网站：<https://airali.me>**（从买服务器到用上，一步一步讲；还有 How-to、名词解释和常见问题。英文版：<https://airali.me/en/>）
 
 做法很简单：在自己电脑上装好 Codex，买一台海外服务器，让 Codex 按这套方案远程配好，手机和电脑导入订阅就能用。**服务器上你什么都不用装，也不用登录它。** 线路只给你自己用，不和陌生人共享。
 
@@ -28,27 +28,11 @@ Codex 是 OpenAI 出的 AI 应用，用 ChatGPT 付费账号登录。装在**你
 - **新手**：装桌面版。Windows 在「Microsoft Store」（微软商店）搜 **Codex** 安装；Mac 到 [Codex 官网](https://openai.com/codex/) 下载。打开后用 ChatGPT 账号登录。
 - **老手**：用命令行版 [Codex](https://github.com/openai/codex)。已经装好的，在终端里运行 `codex`，直接对话就行。
 
-没有 ChatGPT 账号也能做，[教程网站](https://vps.xiaoxiaodong.ai/guide/3-deploy/) 第 3 步有「自己照着敲」的路线。
+没有 ChatGPT 账号也能做，[教程网站](https://airali.me/guide/3-deploy/) 第 3 步有「自己照着敲」的路线。
 
 ### 2. 买一台服务器
 
-现在推荐直接买**搬瓦工**，我自己一直在用。
-
-推荐这种服务器，是我**真金白银砸出来的经验、头破血流换来的教训**：它的线路针对国内做了优化，而且稳定到让我成了铁粉。
-
-**[购买搬瓦工 BandwagonHost](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**
-
-这个链接里的套餐每月 **2T 流量**、2G 内存，洛杉矶 CN2 GIA 机房，个人和家人日常使用绰绰有余。
-
-原来推荐的 ~~[1T 套餐](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~ 现在缺货，点进去买不了。
-
-[DMIT](https://www.dmit.io/aff.php?aff=23544) 也是我很喜欢用的，可惜现在缺货，不用等。
-
-**为什么只推荐这两家？** 搬瓦工和 DMIT 是我反复测试后留下来的两家，也是现在唯一放心推荐的。上面链接里的套餐，是这两家目前唯一有货的入门款。别家的服务器很多看着不错，用起来坑不少：平时还行，一到特殊时期就扛不住，掉线、连不上，连 AI 服务时还可能牵连账号。我在这些坑里折腾过很多次，实在折腾怕了，所以建议你直接在这里买，别再走一遍我走过的弯路。
-
-> 这些都是我的邀请链接，通过它们购买我可能获得佣金，这部分收入我会用于慈善相关工作。价格和库存以官网为准。
-
-系统选 **Ubuntu 24.04**。开通后在后台记下三样东西：**服务器 IP、root 密码（或密钥文件）、SSH 端口**。搬瓦工再记下 **VEID 和 API Key**（在 KiwiVM 左侧菜单的「API」页，[怎么找](https://vps.xiaoxiaodong.ai/howto/traffic-and-ip/)），客户端显示的流量就和后台一致。
+系统选 **Ubuntu 24.04**。开通后在后台记下三样东西：**服务器 IP、root 密码（或密钥文件）、SSH 端口**。搬瓦工再记下 **VEID 和 API Key**（在 KiwiVM 左侧菜单的「API」页，[怎么找](https://airali.me/howto/traffic-and-ip/)），客户端显示的流量就和后台一致。
 
 买完不用登录服务器，也不用在上面装任何东西，下一步交给 Codex。
 
@@ -57,10 +41,10 @@ Codex 是 OpenAI 出的 AI 应用，用 ChatGPT 付费账号登录。装在**你
 打开第 1 步装好的 Codex（其他能在电脑上执行命令的 AI 工具也行）。复制下面这段话，填好后发给它：
 
 ```text
-请按「小小东 VPS」方案配置我新买的服务器。
+请按「airali VPS」方案配置我新买的服务器。
 
-方案地址：https://github.com/nevertoday/xiaoxiaodong-vps
-请先把这个项目下载到本机，完整阅读 skills/xiaoxiaodong-vps/SKILL.md，
+方案地址：https://github.com/rali-ai/airali-vps
+请先把这个项目下载到本机，完整阅读 skills/airali-vps/SKILL.md，
 严格按里面的步骤和规则，用项目里的脚本完成部署和验收。
 如果你不能在我的电脑上执行命令，请直接告诉我，不要让我一条条手动敲命令。
 
@@ -83,7 +67,7 @@ Codex 是 OpenAI 出的 AI 应用，用 ChatGPT 付费账号登录。装在**你
 
 接下来等 AI 跑完，一般十几分钟。中间电脑上会弹出一个密码框，在里面输入一次服务器密码，**密码不要发在聊天里**。配好后服务器会关掉密码登录，以后只能从你这台电脑登录。
 
-AI 下载不了项目时，手动[下载 ZIP](https://github.com/nevertoday/xiaoxiaodong-vps/archive/refs/heads/main.zip) 解压，然后在那段话里加一句"项目已经在：文件夹路径"。
+AI 下载不了项目时，手动[下载 ZIP](https://github.com/rali-ai/airali-vps/archive/refs/heads/main.zip) 解压，然后在那段话里加一句"项目已经在：文件夹路径"。
 
 完成后，桌面上会多一个文件 `我的服务器-你的名字-订阅和账号.md`，里面有：
 
@@ -97,13 +81,13 @@ AI 下载不了项目时，手动[下载 ZIP](https://github.com/nevertoday/xiao
 在终端执行一次：
 
 ```bash
-git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
+git clone https://github.com/rali-ai/airali-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
-cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
-cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R airali-vps/skills/airali-vps ~/.claude/skills/
+cp -R airali-vps/skills/airali-vps ~/.codex/skills/
 ```
 
-以后对 AI 说"用 xiaoxiaodong-vps 帮我配置新买的服务器"就行，它会自己问你要服务器信息。
+以后对 AI 说"用 airali-vps 帮我配置新买的服务器"就行，它会自己问你要服务器信息。
 
 </details>
 
@@ -112,12 +96,12 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 - **电脑（首推 Clash Verge Rev）**：安装 [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases)，导入 Clash 订阅地址，选 **规则模式**，打开 **虚拟网卡模式**（TUN，第一次会提示安装服务，按提示装上）。只开系统代理时，浏览器的 WebRTC 会暴露你的真实 IP，详见 [WebRTC 泄露修复手册](./docs/Clash-Verge-WebRTC泄露修复手册.md)（可以直接交给 AI 助手照做）。
 - **iPhone**：在 Shadowrocket 里导入 Shadowrocket 订阅地址。
 - **软路由（OpenClash）**：同一个 Clash 订阅地址就能用，家里所有设备都走这条线路。在「配置订阅」里添加地址（别上传 yaml 文件，否则看不到流量用量，规则也不会自动更新），关闭「在线订阅转换」，内核选 Meta。
-- **已经在用 v2rayN（Windows / Mac / Linux）**：也能用，但只是备选。导入「Shadowrocket（iPhone）」那一行的订阅地址（不是 Clash 那一行），路由选「绕过大陆」，打开 TUN 防 WebRTC 泄露。这个订阅只有节点，没有 AI 分流、微信直连这些规则，所以电脑上仍然首推 Clash Verge Rev。详见 [v2rayN 教程](https://vps.xiaoxiaodong.ai/howto/v2rayn/)。
+- **已经在用 v2rayN（Windows / Mac / Linux）**：也能用，但只是备选。导入「Shadowrocket（iPhone）」那一行的订阅地址（不是 Clash 那一行），路由选「绕过大陆」，打开 TUN 防 WebRTC 泄露。这个订阅只有节点，没有 AI 分流、微信直连这些规则，所以电脑上仍然首推 Clash Verge Rev。详见 [v2rayN 教程](https://airali.me/howto/v2rayn/)。
 
 导入后打开 <https://ip.net.coffee/claude/>，显示的是你服务器的 IP 就说明通了。顺便看两处：
 
 1. **先看有没有泄露**：DNS 出口不在中国，WebRTC 的 UDP 出口是你服务器的 IP（电脑上看）。
-2. **再看「Claude AI 信任评分」**：低于 70 分的话，可以发邮件给服务商（比如搬瓦工）退掉这台，重新买一台，部署好再测一次，到 70 分以上就行。邮件可以直接复制 [这几段模板](https://vps.xiaoxiaodong.ai/howto/refund-rebuy/)。
+2. **再看「Claude AI 信任评分」**：低于 70 分的话，可以发邮件给服务商（比如搬瓦工）退掉这台，重新买一台，部署好再测一次，到 70 分以上就行。邮件可以直接复制 [这几段模板](https://airali.me/howto/refund-rebuy/)。
 
 更详细的设置见 [客户端与使用建议](./docs/客户端与使用建议.md)。
 
@@ -133,21 +117,20 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 把下面这段发给 AI（`bwg` 换成你的名字）：
 
 ```text
-请按「小小东 VPS」方案检查我的服务器：ssh bwg
+请按「airali VPS」方案检查我的服务器：ssh bwg
 
-方案地址：https://github.com/nevertoday/xiaoxiaodong-vps
-请下载项目，阅读 skills/xiaoxiaodong-vps/SKILL.md 的"以后的复核和维护"部分，
+方案地址：https://github.com/rali-ai/airali-vps
+请下载项目，阅读 skills/airali-vps/SKILL.md 的"以后的复核和维护"部分，
 先只做检查，把没通过的项目和原因告诉我，我同意后再修。
 不要在聊天里显示密码、订阅地址或 Key。
 ```
 
-遇到问题先看 [常见问题](./skills/xiaoxiaodong-vps/references/troubleshooting.md)。想了解每个设计的原因，看 [方案详解](./skills/xiaoxiaodong-vps/references/design.md)。
+遇到问题先看 [常见问题](./skills/airali-vps/references/troubleshooting.md)。想了解每个设计的原因，看 [方案详解](./skills/airali-vps/references/design.md)。
 
 ## 反馈与建议
 
-对项目有建议，或者发现哪里没写清楚、照做不成功，欢迎到 [GitHub 提 Issue](https://github.com/nevertoday/xiaoxiaodong-vps/issues)，也可以[在 X 上私信我](https://x.com/xiaoxiaodong)（@xiaoxiaodong），或者加我（小小东）的微信反馈，我会补进教程。
+项目反馈与更新请查看 [airali-vps 仓库](https://github.com/rali-ai/airali-vps)。
 
-<img src="https://vip.xiaoxiaodong.ai/site-assets/wechat-qr.png" width="160" alt="小小东的微信二维码">
 
 ## 隐私
 

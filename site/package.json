@@ -1,8 +1,8 @@
 {
-  "name": "xiaoxiaodong-vps-site",
+  "name": "airali-vps-site",
   "private": true,
   "license": "MIT",
-  "description": "小小东 VPS 教程站：把 xiaoxiaodong-vps 方案讲给第一次接触的人。界面用 xxd-ui-kit。",
+  "description": "airali VPS 教程站：把 airali-vps 方案讲给第一次接触的人。界面用 xxd-ui-kit。",
   "type": "module",
   "scripts": {
     "dev": "astro dev --port 4410",

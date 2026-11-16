@@ -20,28 +20,9 @@ import Shot from "../../components/Shot.astro";
 
 ## 选哪家
 
-推荐直接买**搬瓦工**（BandwagonHost）。作者自己一直在用，这套方案也在它上面反复测试过。
+请到服务商官网核对当前价格、库存、机房和配置，再选择支持 Ubuntu 24.04、独立公网 IPv4 的 VPS。
 
-推荐这种服务器，是作者**真金白银砸出来的经验、头破血流换来的教训**：它的线路针对国内做了优化，而且稳定到让作者成了铁粉。
-
-下面链接里的套餐每月 **2T 流量**、2G 内存，洛杉矶 CN2 GIA 机房，个人和家人日常使用绰绰有余。
-
-<div class="xxd-cluster">
-<a class="xxd-btn" data-variant="primary" href="https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55" rel="noopener">购买搬瓦工 2T 套餐<i data-xxd-icon="ExternalLink" data-size="14"></i></a>
-<span class="xxd-btn" aria-disabled="true">1T 套餐<span class="xxd-badge" data-tone="warning">缺货</span></span>
-</div>
-
-[DMIT](https://www.dmit.io/aff.php?aff=23544) 也是作者很喜欢用的，可惜经常缺货，不用等它。
-
-<Callout type="warn" title="为什么只推荐这两家">
-搬瓦工和 DMIT 是作者反复测试后留下来的两家，也是现在唯一放心推荐的。上面链接里的套餐，是这两家目前唯一有货的入门款。
-
-别家的服务器很多看着不错，用起来坑不少：平时还行，一到特殊时期就扛不住，掉线、连不上，连 AI 服务时还可能牵连账号。作者在这些坑里折腾过很多次，所以建议直接在这里买，省得再走一遍弯路。
-</Callout>
-
-<Callout type="tip" title="关于链接">
-这些都是作者的邀请链接，通过它们购买，作者可能获得佣金，这部分收入会用于慈善相关工作。价格和库存以官网为准。
-</Callout>
+这套方案支持搬瓦工等常见 VPS；购买入口请使用服务商官网：[BandwagonHost](https://bandwagonhost.com/) 或 [DMIT](https://www.dmit.io/)。
 
 ## 配置怎么选
 
@@ -54,7 +35,7 @@ import Shot from "../../components/Shot.astro";
 | 内存 | 1G 就够 | 节点和 AI 接口在 1G 内存的机器上实测运行良好 |
 | 虚拟化 | <Term k="KVM" /> | 能装完整的系统。搬瓦工默认就是 |
 | IP | 独立的 <Term k="公网 IP" />（IPv4） | 不能是 <Term k="NAT" /> 机器，那种只给几个端口，证书和节点装不上 |
-| 流量 | 每月几百 G 到 1T | 个人和家人日常使用足够；推荐的搬瓦工套餐是每月 2T |
+| 流量 | 每月几百 G 到 1T | 个人和家人日常使用足够 |
 
 <Callout type="warn" title="系统一定要选对">
 最常见的错误是系统选成了 CentOS 或其他旧系统。这套方案装不上，只能到商家后台「重装系统」改成 Ubuntu 24.04。重装以后 root 密码通常会变，要用新的。
@@ -62,7 +43,7 @@ import Shot from "../../components/Shot.astro";
 
 ## 下单的过程
 
-1. 点上面的购买链接，选套餐和付款周期（按季或按年）。
+1. 打开服务商官网，选套餐和付款周期。
 2. 机房选洛杉矶，系统选 Ubuntu 24.04（有的商家在开通后才让你选系统）。
 3. 用邮箱注册账号，按结账页的提示付款。搬瓦工可以选**支付宝**（Alipay）付款。
 4. 等几分钟到几十分钟，会收到开通邮件，后台的服务列表里也能看到这台服务器。

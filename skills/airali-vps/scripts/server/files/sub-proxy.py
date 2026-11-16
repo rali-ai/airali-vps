@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Subscription front for 3x-ui: forwards only known subscription paths, adds traffic usage
 headers (Subscription-Userinfo) from the server NIC counters, and never logs request URLs.
-On BandwagonHost (KiwiVM) servers with /etc/xxd-vps/kiwivm.json, used/total/reset come from the KiwiVM API.
+On BandwagonHost (KiwiVM) servers with /etc/airali-vps/kiwivm.json, used/total/reset come from the KiwiVM API.
 Elsewhere the count follows the provider's billing mode (both directions / outbound / inbound / the larger one)
-and can be calibrated once against the provider dashboard (/etc/xxd-vps/traffic-calibration.json)."""
+and can be calibrated once against the provider dashboard (/etc/airali-vps/traffic-calibration.json)."""
 import base64, datetime as dt, http.server, json, os, pathlib, re, threading, time, urllib.error, urllib.parse, urllib.request
 
-CFG = json.loads(pathlib.Path('/etc/xxd-vps/sub-proxy.json').read_text())
-STATE = pathlib.Path('/var/lib/xxd-vps-sub/traffic.json')
+CFG = json.loads(pathlib.Path('/etc/airali-vps/sub-proxy.json').read_text())
+STATE = pathlib.Path('/var/lib/airali-vps-sub/traffic.json')
 LOCK = threading.Lock()
-CAL_CFG = pathlib.Path('/etc/xxd-vps/traffic-calibration.json')
+CAL_CFG = pathlib.Path('/etc/airali-vps/traffic-calibration.json')
 # 商家的计费方式：rx = 进服务器，tx = 出服务器
 COUNT = {'both': lambda rx, tx: rx + tx, 'out': lambda rx, tx: tx, 'in': lambda rx, tx: rx, 'max': max}
-KIWI_CFG = pathlib.Path('/etc/xxd-vps/kiwivm.json')
+KIWI_CFG = pathlib.Path('/etc/airali-vps/kiwivm.json')
 KIWI_CACHE = STATE.with_name('kiwivm.json')
 KIWI_LOCK = threading.Lock()
 KIWI_TRY = [0]
@@ -101,7 +101,7 @@ def kiwivm():
             k = json.loads(KIWI_CFG.read_text())
             url = 'https://api.64clouds.com/v1/getServiceInfo?' + urllib.parse.urlencode({'veid': k['veid'], 'api_key': k['api_key']})
             # 默认的 Python-urllib User-Agent 会被 API 拒绝（403）
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'xxd-vps-sub/1.0'}), timeout=10) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'airali-vps-sub/1.0'}), timeout=10) as r:
                 j = json.load(r)
             if j.get('error'):
                 raise ValueError('kiwivm error')
@@ -191,7 +191,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if status == 200:
             info = usage()
             self.send_header('Subscription-Userinfo', '; '.join(f'{k}={info[k]}' for k in ('upload', 'download', 'total', 'expire')))
-            title = CFG.get('profile_title', 'XXD VPS')
+            title = CFG.get('profile_title', 'AIRALI VPS')
             self.send_header('Profile-Title', 'base64:' + base64.b64encode(title.encode()).decode())
             self.send_header('Profile-Update-Interval', '12')
             if info['next_reset']:

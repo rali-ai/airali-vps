@@ -1,14 +1,14 @@
 <div dir="rtl">
 
-# XXD VPS
+# airali VPS
 
 [中文](./README.md) · [English](./README.en.md) · [한국어](./README.ko.md) · [日本語](./README.ja.md) · **العربية** · [Español](./README.es.md) · [Français](./README.fr.md) · [Русский](./README.ru.md) · [Deutsch](./README.de.md) · [Português](./README.pt.md)
 
 هل تسافر إلى بلد يصعب فيه استخدام الإنترنت؟ يمكنك الاستمرار في استخدام المواقع وأدوات الذكاء الاصطناعي التي تعتمد عليها.
 
-<a href="https://vps.xiaoxiaodong.ai/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ar-dark.svg"><img src="docs/readme/button-ar-light.svg" alt="افتح الدليل خطوة بخطوة · vps.xiaoxiaodong.ai/en"></picture></a>
+<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ar-dark.svg"><img src="docs/readme/button-ar-light.svg" alt="افتح الدليل خطوة بخطوة · airali-vps"></picture></a>
 
-موقع شرح خطوة بخطوة (بالإنجليزية والصينية): <https://vps.xiaoxiaodong.ai/en/> (النسخة الصينية: <https://vps.xiaoxiaodong.ai>، نسخة احتياطية: <https://nevertoday.github.io/xiaoxiaodong-vps/en/>)
+موقع شرح خطوة بخطوة (بالإنجليزية والصينية): <https://airali.me/en/> (النسخة الصينية: <https://airali.me>)
 
 الفكرة بسيطة: ثبّت Codex على حاسوبك، واشترِ خادمًا خارجيًا خاصًا بك، ودع Codex يجهّزه عن بُعد وفق هذا المشروع، ثم استورد الاشتراك على هاتفك وحاسوبك. **لن تثبّت أي شيء على الخادم، ولن تحتاج إلى الدخول إليه.** الاتصال لك وحدك، ولا تشاركه مع غرباء.
 
@@ -30,27 +30,11 @@ Codex تطبيق ذكاء اصطناعي من OpenAI، تسجّل الدخول �
 - **للمبتدئين**: ثبّت تطبيق سطح المكتب. على Windows ابحث عن **Codex** في Microsoft Store وثبّته، وعلى Mac نزّله من [موقع Codex](https://openai.com/codex/). افتحه وسجّل الدخول بحساب ChatGPT.
 - **لأصحاب الخبرة**: استخدم [Codex](https://github.com/openai/codex) من سطر الأوامر. إن كان مثبّتًا لديك، فشغّل `codex` في الطرفية وتحدّث معه مباشرة.
 
-ليس لديك اشتراك ChatGPT؟ في الخطوة 3 من [موقع الشرح](https://vps.xiaoxiaodong.ai/en/guide/3-deploy/) طريقة "Type it yourself" (تكتب فيها الأوامر بنفسك).
+ليس لديك اشتراك ChatGPT؟ في الخطوة 3 من [موقع الشرح](https://airali.me/en/guide/3-deploy/) طريقة "Type it yourself" (تكتب فيها الأوامر بنفسك).
 
 ### 2. اشترِ خادمًا
 
-ننصح حاليًا بشراء **BandwagonHost** مباشرة؛ وأنا أستخدمه بنفسي.
-
-أنصح بهذا النوع من الخوادم لأنه **درس دفعت ثمنه من مالي وتعلّمته بالطريقة الصعبة**: خطوطه مُحسّنة للاتصال من البر الرئيسي الصيني، وهي مستقرة إلى حدّ أنني صرت من أشد المعجبين بها.
-
-**[شراء BandwagonHost](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**
-
-تتضمن الباقة في هذا الرابط **2 تيرابايت من البيانات شهريًا** وذاكرة 2 غيغابايت، في مركز بيانات CN2 GIA في لوس أنجلوس، وهذا يكفيك أنت وعائلتك بسهولة.
-
-الباقة التي نصحت بها سابقًا ~~[1 تيرابايت](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~ غير متوفرة حاليًا ولا يمكن شراؤها.
-
-[DMIT](https://www.dmit.io/aff.php?aff=23544) من الخوادم التي أحب استخدامها أيضًا، لكنه للأسف غير متوفر حاليًا، فلا داعي للانتظار.
-
-**لماذا أنصح بهذين المزوّدين فقط؟** BandwagonHost وDMIT هما المزوّدان اللذان أبقيتُ عليهما بعد اختبارات كثيرة، وهما الوحيدان اللذان أنصح بهما الآن بثقة. والباقة في الرابط أعلاه هي أيضًا باقة المبتدئين الوحيدة المتوفرة حاليًا لدى أيٍّ منهما. كثير من الخوادم الأخرى تبدو جيدة في البداية لكنها مليئة بالمشاكل: تعمل في الأيام العادية، ثم لا تصمد عندما تشتد الظروف، فينقطع الاتصال أو لا يعمل أصلًا، ومع خدمات الذكاء الاصطناعي قد يعرّض ذلك حسابك للخطر. لقد عانيتُ من هذا مرات كثيرة حتى تعبت منه، لذلك أنصحك بالشراء من هنا مباشرةً حتى لا تمرّ بما مررتُ به.
-
-> كل هذه الروابط روابط إحالة خاصة بي. قد أحصل على عمولة إذا اشتريت عبرها، وسأخصص هذا الدخل للأعمال الخيرية. الأسعار والتوفر حسب الموقع الرسمي.
-
-اختر نظام **Ubuntu 24.04**. بعد تفعيل الخادم دوّن من لوحة التحكم ثلاثة أشياء: **عنوان IP للخادم، وكلمة مرور root (أو ملف المفتاح)، ومنفذ SSH**. وإن كان خادمك من BandwagonHost فدوّن أيضًا **VEID و API Key** (صفحة «API» في القائمة اليسرى في KiwiVM، [طريقة العثور عليهما](https://vps.xiaoxiaodong.ai/en/howto/traffic-and-ip/))، لتتطابق أرقام البيانات في التطبيقات مع لوحة التحكم.
+اختر نظام **Ubuntu 24.04**. بعد تفعيل الخادم دوّن من لوحة التحكم ثلاثة أشياء: **عنوان IP للخادم، وكلمة مرور root (أو ملف المفتاح)، ومنفذ SSH**. وإن كان خادمك من BandwagonHost فدوّن أيضًا **VEID و API Key** (صفحة «API» في القائمة اليسرى في KiwiVM، [طريقة العثور عليهما](https://airali.me/en/howto/traffic-and-ip/))، لتتطابق أرقام البيانات في التطبيقات مع لوحة التحكم.
 
 بعد الشراء لا تحتاج إلى الدخول إلى الخادم ولا إلى تثبيت أي شيء عليه؛ الخطوة التالية مهمة Codex.
 
@@ -59,11 +43,11 @@ Codex تطبيق ذكاء اصطناعي من OpenAI، تسجّل الدخول �
 افتح Codex الذي ثبّته في الخطوة 1 (وتصلح أيضًا أي أداة ذكاء اصطناعي أخرى تستطيع تنفيذ الأوامر على حاسوبك). انسخ النص التالي واملأه ثم أرسله:
 
 ```text
-من فضلك جهّز خادمي الجديد وفق خطة "XXD VPS".
+من فضلك جهّز خادمي الجديد وفق خطة "airali VPS".
 
-الخطة: https://github.com/nevertoday/xiaoxiaodong-vps
+الخطة: https://github.com/rali-ai/airali-vps
 نزّل هذا المشروع إلى حاسوبي أولًا، واقرأ الملف
-skills/xiaoxiaodong-vps/SKILL.md كاملًا، واتبع خطواته وقواعده بدقة،
+skills/airali-vps/SKILL.md كاملًا، واتبع خطواته وقواعده بدقة،
 واستخدم سكربتات المشروع للإعداد والتحقق. تحدّث معي بالعربية من فضلك.
 
 خادمي:
@@ -85,7 +69,7 @@ skills/xiaoxiaodong-vps/SKILL.md كاملًا، واتبع خطواته وقوا
 
 ثم انتظر حتى ينتهي الذكاء الاصطناعي، عادةً من 10 إلى 20 دقيقة. ستظهر على حاسوبك مرة واحدة نافذة لإدخال كلمة المرور، فاكتب فيها كلمة مرور الخادم. **لا تلصق كلمة المرور في المحادثة أبدًا.** بعد انتهاء الإعداد يُعطَّل الدخول بكلمة المرور، ولا يمكن الدخول إلا من هذا الحاسوب.
 
-إذا لم يستطع الذكاء الاصطناعي تنزيل المشروع، [فنزّل ملف ZIP](https://github.com/nevertoday/xiaoxiaodong-vps/archive/refs/heads/main.zip) بنفسك وفك ضغطه، وأضف إلى النص أعلاه سطرًا: "المشروع موجود هنا: مسار المجلد".
+إذا لم يستطع الذكاء الاصطناعي تنزيل المشروع، [فنزّل ملف ZIP](https://github.com/rali-ai/airali-vps/archive/refs/heads/main.zip) بنفسك وفك ضغطه، وأضف إلى النص أعلاه سطرًا: "المشروع موجود هنا: مسار المجلد".
 
 عند الانتهاء يظهر على سطح المكتب ملف باسم `my-server-الاسم-subscriptions-and-accounts-ar.md` يحتوي على:
 
@@ -101,13 +85,13 @@ skills/xiaoxiaodong-vps/SKILL.md كاملًا، واتبع خطواته وقوا
 <p dir="rtl">نفّذ مرة واحدة في الطرفية:</p>
 
 ```bash
-git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
+git clone https://github.com/rali-ai/airali-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
-cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
-cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R airali-vps/skills/airali-vps ~/.claude/skills/
+cp -R airali-vps/skills/airali-vps ~/.codex/skills/
 ```
 
-<p dir="rtl">بعدها يكفي أن تقول للذكاء الاصطناعي "استخدم xiaoxiaodong-vps لتجهيز خادمي الجديد"، وسيسألك هو عن بيانات الخادم.</p>
+<p dir="rtl">بعدها يكفي أن تقول للذكاء الاصطناعي "استخدم airali-vps لتجهيز خادمي الجديد"، وسيسألك هو عن بيانات الخادم.</p>
 
 </details>
 
@@ -118,7 +102,7 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 - **الحاسوب (ننصح بـ Clash Verge Rev)**: ثبّت [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases)، واستورد رابط اشتراك Clash، واختر وضع **القواعد (Rule)**، وفعّل **وضع TUN** (بطاقة الشبكة الافتراضية؛ ثبّت الخدمة عند الطلب). مع بروكسي النظام وحده قد يكشف WebRTC في المتصفح عنوان IP الحقيقي، راجع [دليل إصلاح تسرّب WebRTC](./docs/Clash-Verge-WebRTC泄露修复手册.md) (بالصينية، مكتوب بحيث يستطيع مساعد ذكاء اصطناعي اتباعه خطوة بخطوة).
 - **الآيفون**: استورد رابط اشتراك Shadowrocket في تطبيق Shadowrocket.
 - **الراوتر (OpenClash)**: يعمل رابط اشتراك Clash نفسه، فتمرّ كل أجهزة المنزل عبر الخط. أضِفه من «اشتراك الإعداد» (لا ترفع ملف YAML، وإلا فلن يظهر استهلاك البيانات ولن تتحدّث القواعد تلقائيًا)، وأوقِف «التحويل عبر الإنترنت»، واختر نواة Meta.
-- **إذا كنت تستخدم v2rayN أصلًا (Windows / Mac / Linux)**: يعمل، لكن كبديل فقط. استورد رابط الاشتراك من سطر «Shadowrocket (iPhone)» (وليس سطر Clash)، واختر توجيه «تجاوز البر الرئيسي للصين»، وفعّل وضع TUN لمنع تسرّب WebRTC. هذا الاشتراك يحتوي على العُقد فقط، بلا قواعد توجيه الذكاء الاصطناعي ولا الاتصال المباشر لـ WeChat، لذلك يبقى Clash Verge Rev هو الخيار الموصى به على الحاسوب. راجع [دليل v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) (بالإنجليزية).
+- **إذا كنت تستخدم v2rayN أصلًا (Windows / Mac / Linux)**: يعمل، لكن كبديل فقط. استورد رابط الاشتراك من سطر «Shadowrocket (iPhone)» (وليس سطر Clash)، واختر توجيه «تجاوز البر الرئيسي للصين»، وفعّل وضع TUN لمنع تسرّب WebRTC. هذا الاشتراك يحتوي على العُقد فقط، بلا قواعد توجيه الذكاء الاصطناعي ولا الاتصال المباشر لـ WeChat، لذلك يبقى Clash Verge Rev هو الخيار الموصى به على الحاسوب. راجع [دليل v2rayN](https://airali.me/en/howto/v2rayn/) (بالإنجليزية).
 
 ثم افتح <https://ip.net.coffee/claude/>؛ إذا ظهر عنوان IP خادمك فأنت متصل.
 
@@ -134,22 +118,21 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 أرسل هذا النص إلى الذكاء الاصطناعي (استبدل `bwg` باسمك):
 
 ```text
-من فضلك افحص خادمي وفق خطة "XXD VPS": ssh bwg
+من فضلك افحص خادمي وفق خطة "airali VPS": ssh bwg
 
-الخطة: https://github.com/nevertoday/xiaoxiaodong-vps
+الخطة: https://github.com/rali-ai/airali-vps
 نزّل المشروع واقرأ قسم "以后的复核和维护" (الفحص والصيانة لاحقًا)
-في الملف skills/xiaoxiaodong-vps/SKILL.md.
+في الملف skills/airali-vps/SKILL.md.
 افحص فقط أولًا، وأخبرني بما فشل ولماذا، ولا تُصلح شيئًا قبل موافقتي.
 لا تعرض كلمات المرور أو روابط الاشتراك أو المفاتيح في المحادثة. تحدّث معي بالعربية.
 ```
 
-الوثائق التفصيلية ([حل المشكلات](./skills/xiaoxiaodong-vps/references/troubleshooting.md)، [شرح التصميم](./skills/xiaoxiaodong-vps/references/design.md)) متوفرة حاليًا بالصينية فقط، ويمكن للذكاء الاصطناعي قراءتها نيابة عنك.
+الوثائق التفصيلية ([حل المشكلات](./skills/airali-vps/references/troubleshooting.md)، [شرح التصميم](./skills/airali-vps/references/design.md)) متوفرة حاليًا بالصينية فقط، ويمكن للذكاء الاصطناعي قراءتها نيابة عنك.
 
 ## الملاحظات والاقتراحات
 
-لديك اقتراح، أو وجدت خطوة غير واضحة أو لا تعمل كما هو مكتوب؟ [افتح Issue على GitHub](https://github.com/nevertoday/xiaoxiaodong-vps/issues)، أو [راسلني على X](https://x.com/xiaoxiaodong) (@xiaoxiaodong)، أو أضِفني على WeChat (Xiaoxiaodong، 小小东). سأضيف ذلك إلى الدليل.
+For updates and feedback, visit the [airali-vps repository](https://github.com/rali-ai/airali-vps).
 
-<img src="https://vip.xiaoxiaodong.ai/site-assets/wechat-qr.png" width="160" alt="رمز QR لحساب Xiaoxiaodong على WeChat">
 
 ## الخصوصية
 

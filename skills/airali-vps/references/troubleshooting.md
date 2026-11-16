@@ -17,7 +17,7 @@
 
 **ssh 名称已被占用**：`~/.ssh/config` 里同名条目指向了别的服务器。换一个名称，不要改动原条目。
 
-**密码登录成功，但密钥登录报 `Permission denied (password)`**：服务商的系统镜像在 `sshd_config` 里写了 `PubkeyAuthentication no`（括号里只列出 password，说明服务器根本不接受密钥）。connect.sh 用密码登录时会自动检测并改成 `yes`（原文件备份为 `sshd_config.bak-xxd-pubkey`，`sshd -t` 检查通过才重载）。登录用户不是 root 时改不了，请用户在服务商后台把它打开。
+**密码登录成功，但密钥登录报 `Permission denied (password)`**：服务商的系统镜像在 `sshd_config` 里写了 `PubkeyAuthentication no`（括号里只列出 password，说明服务器根本不接受密钥）。connect.sh 用密码登录时会自动检测并改成 `yes`（原文件备份为 `sshd_config.bak-airali-pubkey`，`sshd -t` 检查通过才重载）。登录用户不是 root 时改不了，请用户在服务商后台把它打开。
 
 **服务商后台重装系统后，原来的 ssh 名称连不上**：重装会换主机密钥，SSH 端口也可能变。先 `ssh-keygen -R IP`（非 22 端口用 `ssh-keygen -R "[IP]:端口"`）删掉旧主机密钥；端口变了就把 `~/.ssh/config` 里这个名称那一段的 `Port` 改成新端口（connect.sh 看到名称已存在且 IP 相同时不会改写配置），再用新密码重跑 connect.sh。
 
@@ -25,7 +25,7 @@
 
 - **公网 IP 不是用户给的 IP**：连错了服务器，或者 IP 抄错了。停下来和用户核对，不要加参数强行继续。
 - **检测到已有 3x-ui 数据库**：这台机器装过别的面板。如果用户确认这是刚买的机器、上面没有要保留的东西，请他在服务商后台把系统重装为 Ubuntu 24.04 LTS，再从 connect 开始。
-- **系统不支持**：只支持 Ubuntu 22.04+ / Debian 12+。请用户在后台重装系统，搬瓦工开通时的默认系统多半就是这种情况。搬瓦工的步骤：KiwiVM 首页点 Stop 关机 → 左侧 Install new OS → 选 Ubuntu 24.04（x86_64）→ 勾选同意 → Reload → 几分钟后页面显示新 root 密码和 SSH 端口（只显示一次，让用户抄下）→ 状态回到 Running（没有就点 Start）。其他商家在服务器详情页找 Reinstall / Rebuild。图文版：<https://vps.xiaoxiaodong.ai/howto/reinstall-os/>。重装后按上面"重装系统后连不上"一条清旧主机密钥，再用新密码重跑 connect.sh。
+- **系统不支持**：只支持 Ubuntu 22.04+ / Debian 12+。请用户在后台重装系统，搬瓦工开通时的默认系统多半就是这种情况。搬瓦工的步骤：KiwiVM 首页点 Stop 关机 → 左侧 Install new OS → 选 Ubuntu 24.04（x86_64）→ 勾选同意 → Reload → 几分钟后页面显示新 root 密码和 SSH 端口（只显示一次，让用户抄下）→ 状态回到 Running（没有就点 Start）。其他商家在服务器详情页找 Reinstall / Rebuild。图文版：<https://rali-ai.github.io/airali-vps/howto/reinstall-os/>。重装后按上面"重装系统后连不上"一条清旧主机密钥，再用新密码重跑 connect.sh。
 
 ## cert：IP 证书申请失败
 
@@ -52,7 +52,7 @@
 1. Clash 类客户端用 **Clash 订阅**，Shadowrocket 用 **Shadowrocket 订阅**，不要混用。
 2. 在同一订阅里换另一个节点（Reality ↔ TLS）试试。
 3. 确认客户端版本较新（Clash Verge Rev 用最新版；旧的 Clash for Windows 不支持 Reality）。
-4. 在服务器上跑 `xxd-vps verify`，看节点结构那一项是否 PASS。
+4. 在服务器上跑 `airali-vps verify`，看节点结构那一项是否 PASS。
 
 **Clash for Windows 报 `yaml: unmarshal errors ... cannot unmarshal !!seq into string`**：客户端太旧，不支持 Mihomo 的配置字段。改用 Clash Verge Rev。
 
@@ -71,7 +71,7 @@
 
 **Google Play 里的应用一直「等待中」或更新失败**：多半是国行手机。Play 给国行手机分配北京、上海、广州的 Google 缓存节点（`rr*---sn-2x3|ni5|j5o*****.xn--ngstr-lra8j.com`，也有 `gvt1.com`、`googlevideo.com`、`xn--ngstr-cn-8za9o.com`），这些节点从境外服务器连不上（TCP 通、TLS 握手无回应），必须国内直连。新模板用一条 `DOMAIN-REGEX` 让它们直连。旧服务器先 `upload` 再重跑 `sub`（`sync_clash_rules` 写入新模板，只 SIGHUP 3x-ui，Xray 不断线），客户端更新订阅。**不要让用户切「全局」模式**，那样这些节点也走代理，更连不上。排查时看客户端「连接」页：更新时出现 `sn-2x3`/`sn-ni5`/`sn-j5o` 的地址走代理并超时，就是这个原因；海外版系统的手机走 Google 海外节点，不受影响。
 
-**浏览器打开订阅地址提示"不是私密连接"**：证书不对或过期。`ssh 名称 'xxd-vps verify'` 看证书项；如果续期失败，查 `journalctl -u xxd-vps-cert-renew`，通常是 80 端口被安全组拦了。
+**浏览器打开订阅地址提示"不是私密连接"**：证书不对或过期。`ssh 名称 'airali-vps verify'` 看证书项；如果续期失败，查 `journalctl -u airali-vps-cert-renew`，通常是 80 端口被安全组拦了。
 
 **OpenClash 里 AI 网站很慢或解析超时**：订阅给 AI 域名配置了 1.1.1.1 / 8.8.8.8 的 DoH，并靠 `respect-rules` 让这些查询走代理。OpenClash 会强制关闭 `respect-rules`，查询就变成直连海外 DoH，在部分网络会超时（Clash Verge Rev 不受影响）。遇到时，在 OpenClash 的配置覆写里删掉这些 AI 域名的 `nameserver-policy` 条目，只保留 `rule-set:cn-domain`。
 
@@ -88,4 +88,4 @@
 
 ## 修不好的时候
 
-如实告诉用户卡在哪一项、影响是什么，不要为了"解决"去重装服务器。如果原因是教程没写清楚或脚本有 bug，建议用户到 GitHub 提 Issue（<https://github.com/nevertoday/xiaoxiaodong-vps/issues>），附上报错文字；截图里的 IP、订阅地址和密码先打码。
+如实告诉用户卡在哪一项、影响是什么，不要为了"解决"去重装服务器。如果原因是教程没写清楚或脚本有 bug，建议用户到 GitHub 提 Issue（<https://github.com/rali-ai/airali-vps/issues>），附上报错文字；截图里的 IP、订阅地址和密码先打码。

@@ -10,7 +10,7 @@ set -euo pipefail
 ALIAS="${1:?用法：remote.sh <ssh名称> <阶段> [参数]}"; shift
 CMD="${1:?缺少阶段名}"; shift
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-REMOTE=/root/xxd-vps-deploy
+REMOTE=/root/airali-vps-deploy
 SUDO=""
 [ "$(ssh -o BatchMode=yes "$ALIAS" 'id -u')" = 0 ] || SUDO="sudo"
 
@@ -34,8 +34,8 @@ case "$CMD" in
     fi
     [ -d "$dir" ] || dir="$HOME"
     if [ "$LANG_CODE" = zh ]; then out="$dir/我的服务器-${ALIAS}-订阅和账号.md"; else out="$dir/my-server-${ALIAS}-subscriptions-and-accounts-${LANG_CODE}.md"; fi
-    tmp=$(mktemp "$dir/.xxd-vps-$ALIAS.XXXXXX")
-    if ! ssh -o BatchMode=yes "$ALIAS" "$SUDO python3 $REMOTE/server/xxd-vps.py export --lang $(printf '%q' "$LANG_CODE")" > "$tmp" || [ ! -s "$tmp" ]; then
+    tmp=$(mktemp "$dir/.airali-vps-$ALIAS.XXXXXX")
+    if ! ssh -o BatchMode=yes "$ALIAS" "$SUDO python3 $REMOTE/server/airali-vps.py export --lang $(printf '%q' "$LANG_CODE")" > "$tmp" || [ ! -s "$tmp" ]; then
       rm -f "$tmp"; echo "[remote] 导出失败" >&2; exit 2
     fi
     chmod 600 "$tmp"; mv "$tmp" "$out"
@@ -44,7 +44,7 @@ case "$CMD" in
   kiwivm)
     # 搬瓦工：订阅用量改用 KiwiVM 官方读数。API Key 放在只有本人可读的文件里，经 ssh 标准输入传过去，用完删除
     if [ "${1:-}" = "--remove" ]; then
-      ssh -o BatchMode=yes "$ALIAS" "$SUDO python3 $REMOTE/server/xxd-vps.py kiwivm --remove"
+      ssh -o BatchMode=yes "$ALIAS" "$SUDO python3 $REMOTE/server/airali-vps.py kiwivm --remove"
       exit
     fi
     [ "${1:-}" = "--veid" ] && [ "${3:-}" = "--key-file" ] && [ -f "${4:-}" ] \
@@ -53,10 +53,10 @@ case "$CMD" in
     trap 'rm -f "$keyfile"' EXIT
     key=$(tr -d '[:space:]' < "$keyfile")
     printf '{"veid": "%s", "api_key": "%s"}' "$veid" "$key" \
-      | ssh -o BatchMode=yes "$ALIAS" "$SUDO python3 $REMOTE/server/xxd-vps.py kiwivm"
+      | ssh -o BatchMode=yes "$ALIAS" "$SUDO python3 $REMOTE/server/airali-vps.py kiwivm"
     ;;
   *)
     args=""; for x in "$@"; do args="$args $(printf '%q' "$x")"; done
-    ssh -o BatchMode=yes -o ServerAliveInterval=30 "$ALIAS" "$SUDO python3 $REMOTE/server/xxd-vps.py $CMD$args"
+    ssh -o BatchMode=yes -o ServerAliveInterval=30 "$ALIAS" "$SUDO python3 $REMOTE/server/airali-vps.py $CMD$args"
     ;;
 esac

@@ -20,28 +20,9 @@ Nothing needs installing on the server, and you don't need the provider's web co
 
 ## Which provider
 
-We recommend **BandwagonHost** (搬瓦工). The author uses it, and this setup has been tested on it again and again.
+Check current prices, availability, locations and specifications on the provider website. Choose a VPS with Ubuntu 24.04 and a dedicated public IPv4 address.
 
-The author recommends this kind of server because of **lessons paid for with real money and learned the hard way**: its routes are optimized for connections from mainland China, and it's so stable the author became a die-hard fan.
-
-The plan in the link below includes **2 TB of traffic per month** and 2 GB of RAM, in a Los Angeles CN2 GIA data center — more than enough for you and your family.
-
-<div class="xxd-cluster">
-<a class="xxd-btn" data-variant="primary" href="https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55" rel="noopener">Buy the 2 TB plan<i data-xxd-icon="ExternalLink" data-size="14"></i></a>
-<span class="xxd-btn" aria-disabled="true">1 TB plan<span class="xxd-badge" data-tone="warning">Out of stock</span></span>
-</div>
-
-[DMIT](https://www.dmit.io/aff.php?aff=23544) is another one the author really likes using, but it's often out of stock — don't wait for it.
-
-<Callout type="warn" title="Why only these two">
-BandwagonHost and DMIT are the two the author kept after a lot of testing, and the only ones the author can recommend with confidence right now. The plan in the link above is also the only entry-level plan either of them has in stock at the moment.
-
-Many other providers look fine at first but are full of pitfalls: they work on ordinary days, then can't hold up when things get tense — connections drop or won't connect at all, and with AI services that can even put your account at risk. The author has been burned by this many times, so the advice is simply to buy here and skip those detours.
-</Callout>
-
-<Callout type="tip" title="About these links">
-These are all the author's referral links. If you buy through them, the author may earn a commission, which goes to charitable work. Prices and stock are as shown on the official sites.
-</Callout>
+This setup supports common VPS providers. Use their official websites: [BandwagonHost](https://bandwagonhost.com/) or [DMIT](https://www.dmit.io/).
 
 ## Which options to choose
 
@@ -54,7 +35,7 @@ Provider pages show lots of options; only these matter:
 | Memory | 1 GB is enough | Nodes and the AI API run well on 1 GB in testing |
 | Virtualization | <Term k="KVM" /> | A full system. BandwagonHost uses it by default |
 | IP | A dedicated <Term k="公网 IP" text="public IP" /> (IPv4) | Not a <Term k="NAT" /> machine — those only get a few ports, and the certificate and nodes won't install |
-| Traffic | A few hundred GB to 1 TB per month | Plenty for you and your family; the recommended BandwagonHost plan has 2 TB a month |
+| Traffic | A few hundred GB to 1 TB per month | Plenty for you and your family |
 
 <Callout type="warn" title="Get the OS right">
 The most common mistake is choosing CentOS or another old system. This setup won't install on it; you'll have to "reinstall OS" from the dashboard as Ubuntu 24.04. The root password usually changes after reinstalling — use the new one.
@@ -62,7 +43,7 @@ The most common mistake is choosing CentOS or another old system. This setup won
 
 ## Ordering
 
-1. Click the link above and choose a plan and billing cycle (quarterly or yearly).
+1. Open the provider website and choose a plan and billing cycle.
 2. Choose Los Angeles and Ubuntu 24.04 (some providers let you pick the OS after the server is ready).
 3. Sign up with your email and pay as the checkout page allows. BandwagonHost accepts **Alipay** (支付宝).
 4. Within minutes to tens of minutes you'll get a "server ready" email, and the server appears in your service list.

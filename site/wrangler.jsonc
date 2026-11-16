@@ -1,14 +1,13 @@
-// 教程站部署到 Cloudflare（纯静态，Workers 静态资源）：https://vps.xiaoxiaodong.ai
+// 可选的 Cloudflare Workers 静态站配置；VPS 正式站点不用这个文件。
 // 部署：npm run release（先构建再 wrangler deploy）
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "xxd-vps-site",
+  "name": "airali-vps-site",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
   },
-  "routes": [{ "pattern": "vps.xiaoxiaodong.ai", "custom_domain": true }],
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
 }

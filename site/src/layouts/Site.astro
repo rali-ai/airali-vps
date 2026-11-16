@@ -18,16 +18,16 @@ interface Props {
   wide?: boolean;
 }
 const UI = {
-  zh: { html: "zh-CN", brand: "小小东 VPS 教程", desc: "从买服务器到用上自己的线路和 AI 接口：一步一步、看得懂、照着做就会。", skip: "跳到正文", menu: "打开目录", search: "搜索教程",
+  zh: { html: "zh-CN", brand: "airali VPS 教程", desc: "从买服务器到用上自己的线路和 AI 接口：一步一步、看得懂、照着做就会。", skip: "跳到正文", menu: "打开目录", search: "搜索教程",
     searchPh: "搜步骤、How-to、名词、问题……", searchEmpty: "没找到，换个词试试", theme: "主题", light: "亮色", dark: "暗色", system: "跟随系统", accent: "主题色", look: "外观", repo: "GitHub 仓库",
     navLabel: "网站目录", start: "开始", home: "首页：一张图看懂", main: "主线教程（按顺序做）", pending: "编写中", ref: "查资料", howto: "How-to：具体怎么做",
     wiki: "Wiki：这是什么", faq: "常见问题", check: "最终检查清单", hintCheck: "安心度：逐项打勾，看看有多安心", toc: "本页", tocLabel: "本页目录", hintMain: "主线教程", hintFaq: "常见问题", switchTo: "English", switchLabel: "Switch to English",
-    foot: '这套方案只给自己和家人用，请遵守当地法律和各网站、AI 工具的使用规定。内容开源（MIT），源码和问题反馈在 <a href="https://github.com/nevertoday/xiaoxiaodong-vps">GitHub</a>。' },
-  en: { html: "en", brand: "XXD VPS Guide", desc: "From buying a server to using your own line and AI API — step by step, easy to follow.", skip: "Skip to content", menu: "Open menu", search: "Search the guide",
+    foot: '这套方案只给自己和家人用，请遵守当地法律和各网站、AI 工具的使用规定。内容开源（MIT），源码和问题反馈在 <a href="https://github.com/rali-ai/airali-vps">GitHub</a>。' },
+  en: { html: "en", brand: "airali VPS Guide", desc: "From buying a server to using your own line and AI API — step by step, easy to follow.", skip: "Skip to content", menu: "Open menu", search: "Search the guide",
     searchPh: "Search steps, how-tos, terms, questions…", searchEmpty: "Nothing found — try another word", theme: "Theme", light: "Light", dark: "Dark", system: "System", accent: "Theme color", look: "Appearance", repo: "GitHub repository",
     navLabel: "Site navigation", start: "Start", home: "Home: the big picture", main: "Main guide (in order)", pending: "In progress", ref: "Reference", howto: "How-to: how exactly",
     wiki: "Wiki: what is it", faq: "FAQ", check: "Final checklist", hintCheck: "Peace-of-mind score: tick through the list", toc: "On this page", tocLabel: "On this page", hintMain: "Main guide", hintFaq: "FAQ", switchTo: "中文", switchLabel: "切换到中文",
-    foot: 'This setup is for you and your family only. Follow local laws and each site\'s and AI tool\'s terms of use. Open source (MIT) — code and feedback on <a href="https://github.com/nevertoday/xiaoxiaodong-vps">GitHub</a>.' },
+    foot: 'This setup is for you and your family only. Follow local laws and each site\'s and AI tool\'s terms of use. Open source (MIT) — code and feedback on <a href="https://github.com/rali-ai/airali-vps">GitHub</a>.' },
 };
 const lang = langOf(Astro.url.pathname);
 const L = UI[lang];
@@ -37,7 +37,7 @@ const cur = (href) => (href.replace(/\/$/, "") || "/") === path;
 const toc = headings.filter((h) => h.depth === 2); // 只列二级标题：标签页里的小标题不进目录
 // 语言切换：404 页没有对应页面，切到另一种语言的首页
 const other = /\/404\/?$/.test(Astro.url.pathname) ? link("/", lang === "en" ? "zh" : "en") : counterpart(Astro.url.pathname);
-const REPO = "https://github.com/nevertoday/xiaoxiaodong-vps";
+const REPO = "https://github.com/rali-ai/airali-vps";
 const wikiItems = WIKI.map((w) => (lang === "en" ? { ...w, ...WIKI_EN[w.slug] } : w));
 const faqGroups = lang === "en" ? FAQ_EN : FAQ;
 // 搜索：主线每一步、每篇 How-to、每个 Wiki 条目、每条常见问题（xxd 的命令面板，⌘K 打开）
@@ -64,7 +64,7 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
     <link rel="alternate" hreflang={lang === "en" ? "zh-CN" : "en"} href={other} />
     <link rel="icon" href={link("/favicon.svg")} type="image/svg+xml" />
     <style is:inline>@layer theme, base, xxd, components, utilities, site;</style>
-    <script is:inline src={asset("xxd/boot.js")} data-key="xxd-vps-site" data-default-theme="system"></script>
+    <script is:inline src={asset("xxd/boot.js")} data-key="airali-vps-site" data-default-theme="system"></script>
     <link rel="stylesheet" href={asset("xxd/xxd.css")} />
     <link rel="stylesheet" href={asset("site.css")} />
     <script is:inline src={asset("xxd/icons.js")}></script>
@@ -248,7 +248,7 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
 
         // 检查点：打勾只存在这个浏览器里；存不了（无痕、禁用存储）也照常能勾
         for (const box of document.querySelectorAll("[data-checkpoint]")) {
-          const key = "xxd-vps-check:" + box.dataset.checkpoint;
+          const key = "airali-vps-check:" + box.dataset.checkpoint;
           const inputs = [...box.querySelectorAll("input[type=checkbox]")];
           const done = box.querySelector(".checkpoint__done");
           let saved = [];

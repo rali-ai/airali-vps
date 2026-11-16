@@ -6,7 +6,7 @@
 #   connect.sh --alias bwg --host 1.2.3.4 --password-prompt                 # 在终端里自己输入密码
 #   connect.sh --alias bwg --host 1.2.3.4 --password-dialog                 # 弹出系统密码框（桌面版 AI 应用没有终端时用）
 #
-# 密钥统一放在 ~/.ssh/xxd-vps/<名称>/，在 ~/.ssh/config 最前面写入 Host 段（ssh 以第一次出现的值为准，
+# 密钥统一放在 ~/.ssh/airali-vps/<名称>/，在 ~/.ssh/config 最前面写入 Host 段（ssh 以第一次出现的值为准，
 # 放在最前面才不会被已有的 `Host *` 覆盖）。脚本不会打印密码或私钥内容。
 set -euo pipefail
 
@@ -35,10 +35,10 @@ modes=0; [ -n "$KEY" ] && modes=$((modes+1)); [ -n "$PWFILE" ] && modes=$((modes
 [ "$modes" = 1 ] || fail "--key、--password-file、--password-prompt、--password-dialog 必须且只能选一个"
 
 CONFIG="$HOME/.ssh/config"
-DIR="$HOME/.ssh/xxd-vps/$ALIAS"
+DIR="$HOME/.ssh/airali-vps/$ALIAS"
 umask 077
 mkdir -p "$HOME/.ssh" "$DIR"
-chmod 700 "$HOME/.ssh" "$HOME/.ssh/xxd-vps" "$DIR"
+chmod 700 "$HOME/.ssh" "$HOME/.ssh/airali-vps" "$DIR"
 touch "$CONFIG"; chmod 600 "$CONFIG"
 
 # 名称已被占用时不覆盖别的服务器
@@ -62,17 +62,17 @@ ask_password_dialog() {
     # 取消时 osascript 返回非零；末尾的换行去掉
     local out
     out=$(osascript -e 'on run argv' \
-      -e 'text returned of (display dialog (item 1 of argv) default answer "" with hidden answer with title "小小东 VPS" buttons {"取消", "确定"} default button "确定" cancel button "取消" giving up after (item 2 of argv as integer))' \
-      -e 'end run' "$msg" "${XXD_PW_TIMEOUT:-600}" 2>/dev/null) || return 1
+      -e 'text returned of (display dialog (item 1 of argv) default answer "" with hidden answer with title "airali VPS" buttons {"取消", "确定"} default button "确定" cancel button "取消" giving up after (item 2 of argv as integer))' \
+      -e 'end run' "$msg" "${AIRALI_PW_TIMEOUT:-600}" 2>/dev/null) || return 1
     [ -n "$out" ] || return 1
     printf '%s' "$out"
   elif command -v powershell.exe >/dev/null 2>&1; then
     # Windows（Git Bash 或 WSL）：用 Windows 自带 PowerShell 弹一个带掩码的输入框
-    WSLENV="${WSLENV:+$WSLENV:}XXD_MSG" XXD_MSG="$msg" powershell.exe -NoProfile -STA -Command '
+    WSLENV="${WSLENV:+$WSLENV:}AIRALI_MSG" AIRALI_MSG="$msg" powershell.exe -NoProfile -STA -Command '
       Add-Type -AssemblyName System.Windows.Forms
       [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
-      $f = New-Object Windows.Forms.Form -Property @{ Text = "小小东 VPS"; Width = 420; Height = 170; StartPosition = "CenterScreen"; TopMost = $true; FormBorderStyle = "FixedDialog"; MaximizeBox = $false; MinimizeBox = $false }
-      $l = New-Object Windows.Forms.Label -Property @{ Text = $env:XXD_MSG; Left = 12; Top = 12; Width = 380; Height = 34 }
+      $f = New-Object Windows.Forms.Form -Property @{ Text = "airali VPS"; Width = 420; Height = 170; StartPosition = "CenterScreen"; TopMost = $true; FormBorderStyle = "FixedDialog"; MaximizeBox = $false; MinimizeBox = $false }
+      $l = New-Object Windows.Forms.Label -Property @{ Text = $env:AIRALI_MSG; Left = 12; Top = 12; Width = 380; Height = 34 }
       $t = New-Object Windows.Forms.TextBox -Property @{ Left = 12; Top = 50; Width = 380; UseSystemPasswordChar = $true }
       $ok = New-Object Windows.Forms.Button -Property @{ Text = "确定"; Left = 236; Top = 84; Width = 75; DialogResult = "OK" }
       $no = New-Object Windows.Forms.Button -Property @{ Text = "取消"; Left = 317; Top = 84; Width = 75; DialogResult = "Cancel" }
@@ -80,7 +80,7 @@ ask_password_dialog() {
       if ($f.ShowDialog() -ne "OK" -or $t.Text -eq "") { exit 1 }
       [Console]::Out.Write($t.Text)' 2>/dev/null
   elif command -v zenity >/dev/null 2>&1; then
-    local out; out=$(zenity --password --title="小小东 VPS" 2>/dev/null) || return 1
+    local out; out=$(zenity --password --title="airali VPS" 2>/dev/null) || return 1
     [ -n "$out" ] || return 1
     printf '%s' "$out"
   else
@@ -117,7 +117,7 @@ if [ -n "$KEY" ]; then
   chmod 644 "$IDFILE.pub"
 else
   IDFILE="$DIR/id_ed25519"
-  [ -f "$IDFILE" ] || ssh-keygen -q -t ed25519 -N '' -C "xxd-vps-$ALIAS" -f "$IDFILE"
+  [ -f "$IDFILE" ] || ssh-keygen -q -t ed25519 -N '' -C "airali-vps-$ALIAS" -f "$IDFILE"
   if [ "$PWPROMPT" = 1 ]; then
     [ -t 0 ] || fail "--password-prompt 需要在终端里由你本人输入密码"
     PWFILE="$TMP/pw"
@@ -132,22 +132,22 @@ else
   chmod 600 "$PWFILE"
   ver=$(ssh -V 2>&1 | sed -nE 's/^OpenSSH_([0-9]+)\.([0-9]+).*/\1\2/p')
   [ -n "$ver" ] && [ "$ver" -ge 84 ] || fail "本机 OpenSSH 版本太旧（需要 8.4+），请改用 --password-prompt 之外的方式或升级系统"
-  printf '#!/bin/sh\ncat "$XXD_PW_FILE"\n' > "$TMP/askpass"; chmod 700 "$TMP/askpass"
+  printf '#!/bin/sh\ncat "$AIRALI_PW_FILE"\n' > "$TMP/askpass"; chmod 700 "$TMP/askpass"
   say "用密码登录一次，写入本机公钥"
-  XXD_PW_FILE="$PWFILE" SSH_ASKPASS="$TMP/askpass" SSH_ASKPASS_REQUIRE=force DISPLAY="${DISPLAY:-none}" \
+  AIRALI_PW_FILE="$PWFILE" SSH_ASKPASS="$TMP/askpass" SSH_ASKPASS_REQUIRE=force DISPLAY="${DISPLAY:-none}" \
     ssh "${SSH_BASE[@]}" -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive \
         -o NumberOfPasswordPrompts=1 "$USER_NAME@$HOST" \
         'umask 077; mkdir -p ~/.ssh; IFS= read -r K; touch ~/.ssh/authorized_keys; grep -qxF "$K" ~/.ssh/authorized_keys || printf "%s\n" "$K" >> ~/.ssh/authorized_keys
          if [ "$(id -u)" = 0 ] && /usr/sbin/sshd -T 2>/dev/null | grep -qi "^pubkeyauthentication no"; then
-           cp -a /etc/ssh/sshd_config /etc/ssh/sshd_config.bak-xxd-pubkey
+           cp -a /etc/ssh/sshd_config /etc/ssh/sshd_config.bak-airali-pubkey
            sed -i -E "s/^[[:space:]]*PubkeyAuthentication[[:space:]]+no[[:space:]]*$/PubkeyAuthentication yes/I" /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf 2>/dev/null
            /usr/sbin/sshd -t && { systemctl reload ssh 2>/dev/null || systemctl reload sshd 2>/dev/null || systemctl restart ssh; }
-           echo "XXD_PUBKEY_ENABLED" >&2
+           echo "AIRALI_PUBKEY_ENABLED" >&2
          fi' \
         < "$IDFILE.pub" 2>"$TMP/err" \
     || fail "密码登录失败：$(tail -n 2 "$TMP/err" | tr '\n' ' ')（密码错误、服务商要求首次改密码，或服务器禁止了密码登录）"
-  if grep -q XXD_PUBKEY_ENABLED "$TMP/err"; then
-    say "服务器原本关闭了 SSH 密钥登录（服务商镜像默认），已打开（原配置备份为 sshd_config.bak-xxd-pubkey）"
+  if grep -q AIRALI_PUBKEY_ENABLED "$TMP/err"; then
+    say "服务器原本关闭了 SSH 密钥登录（服务商镜像默认），已打开（原配置备份为 sshd_config.bak-airali-pubkey）"
   fi
 fi
 
@@ -156,10 +156,10 @@ ssh "${SSH_BASE[@]}" -i "$IDFILE" -o IdentitiesOnly=yes -o BatchMode=yes "$USER_
   || fail "密钥登录失败：$(tail -n 2 "$TMP/err" | tr '\n' ' ')（如果用的是服务商密钥，可能需要先在服务商后台把它绑定到这台服务器）"
 
 if [ "$ALREADY" = 0 ]; then
-  cp "$CONFIG" "$CONFIG.bak-xxd-$(date +%Y%m%d%H%M%S)"
+  cp "$CONFIG" "$CONFIG.bak-airali-$(date +%Y%m%d%H%M%S)"
   rel="~${IDFILE#"$HOME"}"
   {
-    printf '# 小小东 VPS：%s\nHost %s\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile %s\n  IdentitiesOnly yes\n  ServerAliveInterval 30\n  ServerAliveCountMax 3\n\n' \
+    printf '# airali VPS：%s\nHost %s\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile %s\n  IdentitiesOnly yes\n  ServerAliveInterval 30\n  ServerAliveCountMax 3\n\n' \
       "$ALIAS" "$ALIAS" "$HOST" "$USER_NAME" "$PORT" "$rel"
     cat "$CONFIG"
   } > "$TMP/config"

@@ -1,5 +1,5 @@
 ---
-// 最终检查清单 + 安心度。事项在 data/checklist.js；勾选只存在这个浏览器里（xxd-vps-calm，中英文共用）。
+// 最终检查清单 + 安心度。事项在 data/checklist.js；勾选只存在这个浏览器里（airali-vps-calm，中英文共用）。
 // 安心度 = 点亮的项数 × 10：顶部数字一个一个数上去，下面 10 格刻度条一格对应一项。
 // 成就感分两层：一组做完，这一组的格子合成一段、标题旁浮出「这一组做到了」；全部做完，缝合拢 → 整条转绿 → 一道光扫过。
 // 动作一律用平缓的匀速曲线，不弹跳、不横移。
@@ -63,7 +63,7 @@ let n = 0;
     (() => {
       const root = document.querySelector("[data-calm]");
       if (!root) return;
-      const KEY = "xxd-vps-calm";
+      const KEY = "airali-vps-calm";
       const inputs = [...root.querySelectorAll(".calm-item__input")];
       const cells = new Map([...root.querySelectorAll("[data-cell]")].map((c) => [c.dataset.cell, c]));
       const lefts = new Map([...root.querySelectorAll("[data-left]")].map((a) => [a.dataset.left, a]));

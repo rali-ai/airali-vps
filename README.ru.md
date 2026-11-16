@@ -1,12 +1,12 @@
-# XXD VPS
+# airali VPS
 
 [中文](./README.md) · [English](./README.en.md) · [한국어](./README.ko.md) · [日本語](./README.ja.md) · [العربية](./README.ar.md) · [Español](./README.es.md) · [Français](./README.fr.md) · **Русский** · [Deutsch](./README.de.md) · [Português](./README.pt.md)
 
 Едете в командировку в страну, где интернетом пользоваться сложно? Продолжайте пользоваться привычными сайтами и инструментами ИИ.
 
-<a href="https://vps.xiaoxiaodong.ai/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ru-dark.svg"><img src="docs/readme/button-ru-light.svg" alt="Открыть пошаговое руководство · vps.xiaoxiaodong.ai/en"></picture></a>
+<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ru-dark.svg"><img src="docs/readme/button-ru-light.svg" alt="Открыть пошаговое руководство · airali-vps"></picture></a>
 
-Сайт с пошаговым руководством (на английском и китайском): <https://vps.xiaoxiaodong.ai/en/> (китайская версия: <https://vps.xiaoxiaodong.ai>; зеркало: <https://nevertoday.github.io/xiaoxiaodong-vps/en/>)
+Сайт с пошаговым руководством (на английском и китайском): <https://airali.me/en/> (китайская версия: <https://airali.me>)
 
 Как это работает: вы ставите Codex на свой компьютер, покупаете зарубежный сервер, Codex удалённо настраивает его по этому проекту, а вы импортируете подписку на телефон и компьютер. **На сервер ничего устанавливать не нужно, и заходить на него тоже не нужно.** Соединение только ваше, вы не делите его с посторонними.
 
@@ -28,27 +28,11 @@ Codex — это ИИ-приложение от OpenAI; входить в нег
 - **Новичкам**: установите приложение для компьютера. В Windows найдите **Codex** в Microsoft Store и установите; на Mac скачайте его с [сайта Codex](https://openai.com/codex/). Откройте и войдите в свой аккаунт ChatGPT.
 - **Опытным**: используйте [Codex](https://github.com/openai/codex) в командной строке. Уже установлен? Запустите `codex` в терминале и просто общайтесь с ним.
 
-Нет тарифа ChatGPT? На [сайте с руководством](https://vps.xiaoxiaodong.ai/en/guide/3-deploy/) в шаге 3 есть вариант «Type it yourself» (ввести всё самому).
+Нет тарифа ChatGPT? На [сайте с руководством](https://airali.me/en/guide/3-deploy/) в шаге 3 есть вариант «Type it yourself» (ввести всё самому).
 
 ### 2. Купите сервер
 
-Сейчас берите **BandwagonHost** — я и сам им пользуюсь.
-
-Я советую именно такие серверы, потому что **этот урок оплачен моими деньгами и набитыми шишками**: их маршруты оптимизированы для подключения из материкового Китая, и работают они так стабильно, что теперь я их преданный фанат.
-
-**[Купить BandwagonHost](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=88&billingcycle=quarterly&configoption%5B17%5D=55)**
-
-Тариф по этой ссылке включает **2 ТБ трафика в месяц** и 2 ГБ памяти, дата-центр CN2 GIA в Лос-Анджелесе — с запасом хватит вам и вашей семье.
-
-Прежний ~~[тариф на 1 ТБ](https://bandwagonhost.com/aff.php?aff=83651&a=add&pid=87&billingcycle=quarterly&configoption%5B17%5D=55)~~ сейчас распродан, купить его нельзя.
-
-[DMIT](https://www.dmit.io/aff.php?aff=23544) я тоже очень люблю, но сейчас его, увы, нет в наличии. Ждать не нужно.
-
-**Почему я советую только эти два?** BandwagonHost и DMIT — два провайдера, на которых я остановился после множества тестов, и единственные, которых сейчас могу спокойно рекомендовать. Тариф по ссылке выше — к тому же единственный начальный тариф, который у них сейчас есть в наличии. Многие другие провайдеры поначалу выглядят неплохо, но на деле полны подводных камней: в обычные дни работают, а когда обстановка накаляется, не выдерживают — связь обрывается или не устанавливается вовсе, а при работе с ИИ-сервисами это может даже поставить под угрозу ваш аккаунт. Я столько раз на этом обжигался, что, честно говоря, устал, поэтому советую просто покупать здесь и не повторять моих мытарств.
-
-> Все эти ссылки — мои реферальные. Если вы купите по ним, я могу получить комиссию; этот доход я направлю на благотворительность. Цены и наличие — по официальным сайтам.
-
-Выберите систему **Ubuntu 24.04**. Когда сервер будет готов, запишите из панели управления три вещи: **IP сервера, пароль root (или файл ключа) и порт SSH**. Если это BandwagonHost, запишите ещё **VEID и API Key** (страница «API» в левом меню KiwiVM, [как найти](https://vps.xiaoxiaodong.ai/en/howto/traffic-and-ip/)), чтобы трафик в приложениях совпадал с панелью.
+Выберите систему **Ubuntu 24.04**. Когда сервер будет готов, запишите из панели управления три вещи: **IP сервера, пароль root (или файл ключа) и порт SSH**. Если это BandwagonHost, запишите ещё **VEID и API Key** (страница «API» в левом меню KiwiVM, [как найти](https://airali.me/en/howto/traffic-and-ip/)), чтобы трафик в приложениях совпадал с панелью.
 
 После покупки заходить на сервер и что-то на него ставить не нужно — следующий шаг сделает Codex.
 
@@ -57,11 +41,11 @@ Codex — это ИИ-приложение от OpenAI; входить в нег
 Откройте Codex из шага 1 (подойдёт и любой другой инструмент ИИ, который умеет выполнять команды на вашем компьютере). Скопируйте текст ниже, заполните и отправьте:
 
 ```text
-Пожалуйста, настрой мой новый сервер по схеме «XXD VPS».
+Пожалуйста, настрой мой новый сервер по схеме «airali VPS».
 
-Схема: https://github.com/nevertoday/xiaoxiaodong-vps
+Схема: https://github.com/rali-ai/airali-vps
 Сначала скачай этот проект на мой компьютер и полностью прочитай
-skills/xiaoxiaodong-vps/SKILL.md. Строго следуй его шагам и правилам
+skills/airali-vps/SKILL.md. Строго следуй его шагам и правилам
 и используй скрипты проекта для настройки и проверки.
 Общайся со мной по-русски, пожалуйста.
 
@@ -84,7 +68,7 @@ skills/xiaoxiaodong-vps/SKILL.md. Строго следуй его шагам и
 
 Дальше просто дождитесь, пока ИИ закончит, обычно 10–20 минут. В какой-то момент на вашем компьютере появится окно для пароля — введите в него пароль сервера один раз. **Никогда не вставляйте пароль в чат.** После настройки вход по паролю отключается, и войти можно только с этого компьютера.
 
-Если ИИ не может скачать проект, [скачайте ZIP](https://github.com/nevertoday/xiaoxiaodong-vps/archive/refs/heads/main.zip) сами, распакуйте и добавьте в текст строку: «Проект уже лежит здесь: путь к папке».
+Если ИИ не может скачать проект, [скачайте ZIP](https://github.com/rali-ai/airali-vps/archive/refs/heads/main.zip) сами, распакуйте и добавьте в текст строку: «Проект уже лежит здесь: путь к папке».
 
 По завершении на рабочем столе появится файл `my-server-ваше-имя-subscriptions-and-accounts-ru.md`, в нём:
 
@@ -98,13 +82,13 @@ skills/xiaoxiaodong-vps/SKILL.md. Строго следуй его шагам и
 Выполните один раз в терминале:
 
 ```bash
-git clone https://github.com/nevertoday/xiaoxiaodong-vps.git
+git clone https://github.com/rali-ai/airali-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
-cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.claude/skills/
-cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
+cp -R airali-vps/skills/airali-vps ~/.claude/skills/
+cp -R airali-vps/skills/airali-vps ~/.codex/skills/
 ```
 
-После этого достаточно сказать ИИ «используй xiaoxiaodong-vps, чтобы настроить мой новый сервер», и он сам спросит нужные данные.
+После этого достаточно сказать ИИ «используй airali-vps, чтобы настроить мой новый сервер», и он сам спросит нужные данные.
 
 </details>
 
@@ -113,7 +97,7 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 - **Компьютер (рекомендуем Clash Verge Rev)**: установите [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases), импортируйте адрес подписки Clash, выберите режим **Правила (Rule)** и включите **режим TUN** (виртуальный сетевой адаптер; при запросе установите службу). Если включён только системный прокси, WebRTC в браузере может раскрыть ваш настоящий IP — см. [руководство по устранению утечки WebRTC](./docs/Clash-Verge-WebRTC泄露修复手册.md) (на китайском, написано так, чтобы ИИ-ассистент мог выполнить его шаг за шагом).
 - **iPhone**: импортируйте адрес подписки Shadowrocket в Shadowrocket.
 - **Роутер (OpenClash)**: подходит тот же адрес подписки Clash, и через линию идут все домашние устройства. Добавьте его в подписке конфигурации (не загружайте YAML-файл, иначе не будет видно расход трафика и правила не будут обновляться), выключите онлайн-конвертацию подписки и используйте ядро Meta.
-- **Уже пользуетесь v2rayN (Windows / Mac / Linux)**: работает, но только как запасной вариант. Импортируйте адрес из строки «Shadowrocket (iPhone)» (не из строки Clash), выберите маршрутизацию «в обход материкового Китая» и включите TUN против утечек WebRTC. В этой подписке только узлы, без правил для ИИ и прямого WeChat, поэтому на компьютере по-прежнему рекомендуем Clash Verge Rev. См. [инструкцию по v2rayN](https://vps.xiaoxiaodong.ai/en/howto/v2rayn/) (на английском).
+- **Уже пользуетесь v2rayN (Windows / Mac / Linux)**: работает, но только как запасной вариант. Импортируйте адрес из строки «Shadowrocket (iPhone)» (не из строки Clash), выберите маршрутизацию «в обход материкового Китая» и включите TUN против утечек WebRTC. В этой подписке только узлы, без правил для ИИ и прямого WeChat, поэтому на компьютере по-прежнему рекомендуем Clash Verge Rev. См. [инструкцию по v2rayN](https://airali.me/en/howto/v2rayn/) (на английском).
 
 Затем откройте <https://ip.net.coffee/claude/>. Если там отображается IP вашего сервера, всё подключено.
 
@@ -129,22 +113,21 @@ cp -R xiaoxiaodong-vps/skills/xiaoxiaodong-vps ~/.codex/skills/
 Отправьте ИИ этот текст (замените `bwg` своим именем):
 
 ```text
-Пожалуйста, проверь мой сервер по схеме «XXD VPS»: ssh bwg
+Пожалуйста, проверь мой сервер по схеме «airali VPS»: ssh bwg
 
-Схема: https://github.com/nevertoday/xiaoxiaodong-vps
+Схема: https://github.com/rali-ai/airali-vps
 Скачай проект и прочитай раздел «以后的复核和维护» (последующие проверки
-и обслуживание) в skills/xiaoxiaodong-vps/SKILL.md.
+и обслуживание) в skills/airali-vps/SKILL.md.
 Сначала только проверь, скажи, что не прошло и почему, и ничего не исправляй без моего согласия.
 Не показывай в чате пароли, адреса подписок и ключи. Общайся со мной по-русски.
 ```
 
-Подробная документация ([решение проблем](./skills/xiaoxiaodong-vps/references/troubleshooting.md), [описание устройства](./skills/xiaoxiaodong-vps/references/design.md)) пока есть только на китайском; ваш ИИ может прочитать её за вас.
+Подробная документация ([решение проблем](./skills/airali-vps/references/troubleshooting.md), [описание устройства](./skills/airali-vps/references/design.md)) пока есть только на китайском; ваш ИИ может прочитать её за вас.
 
 ## Отзывы и предложения
 
-Есть предложение или что-то описано неясно и не работает по инструкции? [Создайте issue на GitHub](https://github.com/nevertoday/xiaoxiaodong-vps/issues), [напишите мне в X](https://x.com/xiaoxiaodong) (@xiaoxiaodong) или добавьте меня в WeChat (Xiaoxiaodong, 小小东). Я дополню руководство.
+For updates and feedback, visit the [airali-vps repository](https://github.com/rali-ai/airali-vps).
 
-<img src="https://vip.xiaoxiaodong.ai/site-assets/wechat-qr.png" width="160" alt="QR-код WeChat Xiaoxiaodong">
 
 ## Конфиденциальность
 

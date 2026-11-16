@@ -51,7 +51,7 @@ export const HOWTO = [
   ]},
   { group: "AI 工具", en: { group: "AI tools" }, items: [
     { slug: "install-codex", title: "安装 Codex 命令行版", en: { title: "Install the Codex CLI" } },
-    { slug: "install-skill", title: "安装 xiaoxiaodong-vps skill", en: { title: "Install the xiaoxiaodong-vps skill" } },
+    { slug: "install-skill", title: "安装 airali-vps skill", en: { title: "Install the airali-vps skill" } },
     { slug: "ai-health-check", title: "让 AI 给服务器体检", en: { title: "Have AI health-check your server" } },
   ]},
   { group: "客户端", en: { group: "Apps" }, items: [

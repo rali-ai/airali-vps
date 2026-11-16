@@ -1,0 +1,4 @@
+*.sh text eol=lf
+skills/airali-vps/scripts/server/files/airali-vps-refresh-rules text eol=lf
+skills/airali-vps/scripts/server/files/cliproxy-auto-update text eol=lf
+site/deploy/*.conf text eol=lf

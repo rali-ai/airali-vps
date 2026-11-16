@@ -32,16 +32,16 @@ import Copy from "../../components/Copy.astro";
 
 每隔一段时间、或者觉得不对劲时，让 AI 检查一下服务器。把下面这段发给 AI（`bwg` 换成你的名字）：
 
-<Copy id="check" title="复制给 AI 的话" code={`请按「小小东 VPS」方案检查我的服务器：ssh bwg
+<Copy id="check" title="复制给 AI 的话" code={`请按「airali VPS」方案检查我的服务器：ssh bwg
 
-方案地址：https://github.com/nevertoday/xiaoxiaodong-vps
-请下载项目，阅读 skills/xiaoxiaodong-vps/SKILL.md 的"以后的复核和维护"部分，
+方案地址：https://github.com/rali-ai/airali-vps
+请下载项目，阅读 skills/airali-vps/SKILL.md 的"以后的复核和维护"部分，
 先只做检查，把没通过的项目和原因告诉我，我同意后再修。
 不要在聊天里显示密码、订阅地址或 Key。`} />
 
 不用 AI 的话，在方案目录里运行：
 
-<Copy id="check-manual" lang="bash" title="手动体检" code={`cd xiaoxiaodong-vps/skills/xiaoxiaodong-vps
+<Copy id="check-manual" lang="bash" title="手动体检" code={`cd airali-vps/skills/airali-vps
 git pull
 bash scripts/local/remote.sh bwg upload
 bash scripts/local/remote.sh bwg verify --full`} />
@@ -75,7 +75,7 @@ bash scripts/local/remote.sh bwg verify --full`} />
 ## 卡住了？
 
 <Q q="换了电脑，怎么继续管理服务器？">
-密钥在旧电脑的 `~/.ssh/xxd-vps/名字/` 文件夹里。最简单的是把这个文件夹和 `~/.ssh/config` 里对应的那一段拷到新电脑上。旧电脑没了的话，用商家后台的救援控制台登录服务器，再找 AI 帮你加一把新电脑的密钥。
+密钥在旧电脑的 `~/.ssh/airali-vps/名字/` 文件夹里。最简单的是把这个文件夹和 `~/.ssh/config` 里对应的那一段拷到新电脑上。旧电脑没了的话，用商家后台的救援控制台登录服务器，再找 AI 帮你加一把新电脑的密钥。
 </Q>
 <Q q="服务器还能装别的东西吗？">
 可以，但要避开方案用到的<Term k="端口" />（22、80、443、2443、2096、8318、53998），并在防火墙里放行新服务的端口。装之前最好先问问 AI 会不会冲突。

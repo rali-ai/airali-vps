@@ -1,6 +1,6 @@
 # 方案详解
 
-这份文档解释小小东 VPS 方案里每个部分是什么、为什么这样做。部署本身由 `scripts/` 完成，这里写的是背后的理由，改动方案前先读一遍。
+这份文档解释airali VPS 方案里每个部分是什么、为什么这样做。部署本身由 `scripts/` 完成，这里写的是背后的理由，改动方案前先读一遍。
 
 ## 整体结构
 
@@ -32,10 +32,10 @@
 
 ## SSH：用名称登录，只认密钥
 
-- 每台服务器一把独立密钥，放在 `~/.ssh/xxd-vps/名称/`。服务商给的是密码时，本机新生成 ED25519 密钥，用密码登录一次把公钥写进去。
+- 每台服务器一把独立密钥，放在 `~/.ssh/airali-vps/名称/`。服务商给的是密码时，本机新生成 ED25519 密钥，用密码登录一次把公钥写进去。
 - `~/.ssh/config` 写入 `Host 名称`，并且**放在文件最前面**：ssh 对每个参数取第一次出现的值，放在后面会被已有的 `Host *` 覆盖。带 `IdentitiesOnly yes`，避免 ssh 把电脑上所有密钥都试一遍触发服务器的失败次数限制。
 - 确认密钥能登录之后才关闭密码登录，否则会把自己锁在外面。脚本在关闭前会检查 `authorized_keys` 不为空。
-- 关闭密码登录的配置写在 `/etc/ssh/sshd_config.d/01-xxd-vps.conf`。**文件名以 01 开头是关键**：sshd 同样只认第一次出现的值，云镜像自带的 `50-cloud-init.conf` 常写着 `PasswordAuthentication yes`，排在它后面就不会生效。改完用 `sshd -T` 核对真正生效的值。
+- 关闭密码登录的配置写在 `/etc/ssh/sshd_config.d/01-airali-vps.conf`。**文件名以 01 开头是关键**：sshd 同样只认第一次出现的值，云镜像自带的 `50-cloud-init.conf` 常写着 `PasswordAuthentication yes`，排在它后面就不会生效。改完用 `sshd -T` 核对真正生效的值。
 - `UseDNS no`：不对来访 IP 做反向解析，网络差时登录不会卡 5–30 秒，对安全没有影响。
 
 ## 证书：Let's Encrypt IP 证书，6 小时检查续期
@@ -43,7 +43,7 @@
 订阅、面板、CLIProxyAPI、TLS 节点、Reality 回落站点共用同一张**签给服务器 IP 的** Let's Encrypt 证书，不需要域名，浏览器和客户端都信任，不会出现"您的连接不是私密连接"。
 
 - Let's Encrypt 的 IP 证书只能用 `shortlived` 配置申请，有效期只有约 6 天，所以续期定时器每 6 小时检查一次。
-- 系统软件源里的 Certbot 版本太旧，不支持 IP 证书，所以装在独立虚拟环境 `/opt/xxd-vps/certbot`（Certbot 5.x，需要 Python 3.10+）。
+- 系统软件源里的 Certbot 版本太旧，不支持 IP 证书，所以装在独立虚拟环境 `/opt/airali-vps/certbot`（Certbot 5.x，需要 Python 3.10+）。
 - 用 webroot 方式校验，80 端口只开放 `/.well-known/acme-challenge/`。服务商有安全组时，必须在后台也放行 TCP 80。
 - 续期成功后的 deploy hook 依次执行 `nginx -t`、重载 Nginx、重启 3x-ui，让所有入口换上新证书。
 - 申请失败就停止部署，**不使用自签名证书凑合**：自签名会让客户端报证书错误，用户就会被引导去关证书校验，安全性全没了。
@@ -83,7 +83,7 @@ Xray 出站用 `ForceIPv4` 并拦截 `::/0`：代理流量只从服务器的 IPv
 ### 订阅地址
 
 - 3x-ui 自带订阅服务，只监听 `127.0.0.1:2095`；对外由 Nginx 在 2096 提供 HTTPS。订阅路径、订阅 ID 都是随机生成的。
-- 中间加了一层很小的订阅服务（`/opt/xxd-vps/sub-proxy`，127.0.0.1:2097）：
+- 中间加了一层很小的订阅服务（`/opt/airali-vps/sub-proxy`，127.0.0.1:2097）：
   - 只放行已知的订阅路径，其他请求一律 404；
   - 不记录请求地址，日志里不会出现订阅链接；
   - 按网卡实际流量在客户端显示"已用 / 总量"，可选每月重置日。
@@ -112,9 +112,9 @@ AI 规则必须排在通用规则前面，否则 Gemini 的登录、静态资源
 
 这些国内节点没有备案，Google 哪天撤掉或换机房代码，正则要跟着改。
 
-规则顺序以小小东最新的生产服务器为基础，再加上面这四条（139 条，27 个规则集）。
+规则顺序以airali最新的生产服务器为基础，再加上面这四条（139 条，27 个规则集）。
 
-**规则文件放在你自己的服务器上**：服务器每天从 ACL4SSR（`Clash/*.list`，转换成规则集格式）、MetaCubeX、misakaio/chnroutes2 的公开地址下载一次（`rule-sources.json`），保存到 `/var/lib/xxd-vps/rules/`，客户端只从 `https://你的IP:2096/rules/` 下载。好处是路由器在国内也不用直连 GitHub；某个上游下载失败时保留上一份，不会出现空规则。部署和验收时还会检查每个规则集声明的格式和文件实际内容一致（上游改过格式时会被发现）。
+**规则文件放在你自己的服务器上**：服务器每天从 ACL4SSR（`Clash/*.list`，转换成规则集格式）、MetaCubeX、misakaio/chnroutes2 的公开地址下载一次（`rule-sources.json`），保存到 `/var/lib/airali-vps/rules/`，客户端只从 `https://你的IP:2096/rules/` 下载。好处是路由器在国内也不用直连 GitHub；某个上游下载失败时保留上一份，不会出现空规则。部署和验收时还会检查每个规则集声明的格式和文件实际内容一致（上游改过格式时会被发现）。
 
 DNS 使用 fake-ip，国内域名走阿里 / 腾讯 DoH。Grok、x.ai、Muse、ChatGPT、Claude、Gemini 等 87 个 AI 域名单独用 Cloudflare / Google 的 DoH 解析，并开启 `respect-rules`，让这些 DNS 查询本身也按规则走代理，不暴露给本地网络。
 
@@ -152,7 +152,7 @@ DNS 使用 fake-ip，国内域名走阿里 / 腾讯 DoH。Grok、x.ai、Muse、C
 - 防火墙 UFW 默认拒绝入站，只开放上表端口；服务商有安全组的，后台也要放行同样端口。
 - 网络调优：BBR + fq、MTU 探测、关闭空闲后慢启动、加大 socket 缓冲。
 - 时区按机房所在地设置（`timedatectl`），并开启 NTP。时区只影响日志和本地时间，不影响出口 IP。
-- 每天备份一次配置（3x-ui 数据库、证书、Nginx、CLIProxyAPI 配置与授权文件、systemd 单元等）到 `/var/backups/xxd-vps/`，目录 700、文件 600，保留 7 份。备份里含密钥，只留在服务器本机。
+- 每天备份一次配置（3x-ui 数据库、证书、Nginx、CLIProxyAPI 配置与授权文件、systemd 单元等）到 `/var/backups/airali-vps/`，目录 700、文件 600，保留 7 份。备份里含密钥，只留在服务器本机。
 - 规则每天刷新一次；证书每 6 小时检查一次；CLIProxyAPI 每 30 分钟检查一次。
 
 ## 不包含的内容

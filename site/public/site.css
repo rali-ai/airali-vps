@@ -1,5 +1,5 @@
-/* 小小东 VPS 教程站的布局和教程专用部件。颜色、间距、字号全部来自 xxd-ui-kit 的令牌；组件本身用 xxd.css。
-   外壳（顶栏、左导航、正文、右目录）照 ui.xiaoxiaodong.ai 展示站的结构。 */
+/* airali VPS 教程站的布局和教程专用部件。颜色、间距、字号全部来自 xxd-ui-kit 的令牌；组件本身用 xxd.css。
+   外壳（顶栏、左导航、正文、右目录）使用 xxd-ui-kit 组件。 */
 @layer site {
   html { scroll-padding-top: 72px; }
   /* 外壳：左导航宽度 + 整页最宽 1280px。更宽的屏幕整页居中，顶栏的内容跟着同一个宽度，
