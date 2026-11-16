@@ -13,12 +13,12 @@
 2. 已将静态站点部署到现有 Docker Nginx，开放 IPv4 80/443，签发 Let's Encrypt 证书。
 3. 已在 Cloudflare 添加代理 A 记录，SSL/TLS 设为“完整（严格）”。
 4. 已通过浏览器访问中文和英文首页；外部 HTTPS 首页及教程页均返回 200。
-5. Certbot 的证书续期模拟已通过，自动续期计时器在运行。GitHub 提交和仓库主页更新仍待收尾。
+5. Certbot 的证书续期模拟已通过，自动续期计时器在运行。
+6. 改名代码已推送到 `rali-ai/airali-vps` 的 `main` 分支；仓库主页已更新为 `https://airali.me`。
 
 ## 当前环境注意事项
 
 - 法兰克福 ARM VPS 上已有 Docker Nginx、KPanel 及其他容器；新站以独立域名共享现有入口，原配置未覆盖。详细路径与回退方式见 `site/deploy/README.md`。
 - 网站部署在法兰克福 ARM VPS；法兰克福 AMD VPS 不承担本站服务。
-- 当前 GitHub CLI / 连接器对仓库只有读取权限；仓库所有者正在完成二次验证，以便授权只覆盖此仓库的写入凭据。
-- `rali-ai.github.io/airali-vps` 目前只是备用站点的计划地址，尚未验证可访问。
+- GitHub Pages 尚未启用，`rali-ai.github.io/airali-vps` 只是备用站点的计划地址，尚未验证可访问。
 - API 配置、SSH 私钥和服务器敏感信息不纳入仓库。
