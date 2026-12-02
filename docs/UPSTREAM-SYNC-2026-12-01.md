@@ -25,6 +25,6 @@
 - `npm ci` 后，`npm run build` 成功，生成 145 个静态页面。
 - 40 个 README SVG 入口卡通过 XML 解析；中英文选修课入口链接在生成页面中均指向本站。
 - Python 服务端脚本通过 `py_compile`；Git 差异检查未发现冲突标记或空白错误。
-- 当前 Windows 环境的 WSL Bash 无法启动，Shell 脚本未做 `bash -n` 语法检查；上游本次未修改本仓库的 Shell 脚本。
+- 使用本机 Git Bash 对 3 个 Shell 脚本运行 `bash -n`，语法检查通过。
 - `npm audit` 报告 6 项依赖告警（1 项中危、5 项高危）；集中在 Astro 和 Wrangler 依赖链，本次上游同步没有升级这些依赖。
 - 本次只更新 Git 仓库，没有部署线上 `airali.me` 站点。
