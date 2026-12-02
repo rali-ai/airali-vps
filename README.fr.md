@@ -4,7 +4,7 @@
 
 Vous partez dans un pays où internet est difficile d'accès ? Continuez à utiliser vos sites et vos outils d'IA habituels.
 
-<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-fr-dark.svg"><img src="docs/readme/button-fr-light.svg" alt="Ouvrir le guide pas à pas · airali-vps"></picture></a>
+<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/button-fr-narrow-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/button-fr-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-fr-dark.svg"><img src="docs/readme/button-fr-light.svg" width="100%" alt="Apprenez pas à pas : installez, puis vérifiez · Commencer · airali.me/en"></picture></a>
 
 Site du tutoriel pas à pas (en anglais et en chinois) : <https://airali.me/en/> (version chinoise : <https://airali.me>)
 
@@ -32,7 +32,7 @@ Pas d'offre ChatGPT ? L'étape 3 du [site du tutoriel](https://airali.me/en/guid
 
 ### 2. Achetez un serveur
 
-Choisissez **Ubuntu 24.04** comme système. Une fois le serveur prêt, notez trois informations dans le panneau : **IP du serveur, mot de passe root (ou fichier de clé) et port SSH**. Chez BandwagonHost, notez aussi le **VEID et l'API Key** (page « API » du menu de gauche de KiwiVM, [comment les trouver](https://airali.me/en/howto/traffic-and-ip/)) pour que le trafic affiché dans vos applications corresponde au panneau.
+Le système doit être **Ubuntu 24.04** : BandwagonHost ne permet pas de le choisir à la commande, réinstallez-le donc une fois dans KiwiVM quand le serveur est prêt ([comment faire](https://airali.me/en/guide/2-buy-server/#switch-the-os-to-ubuntu)), puis utilisez le nouveau mot de passe root. Une fois le serveur prêt, notez trois informations dans le panneau : **IP du serveur, mot de passe root (ou fichier de clé) et port SSH**. Chez BandwagonHost, notez aussi le **VEID et l'API Key** (page « API » du menu de gauche de KiwiVM, [comment les trouver](https://airali.me/en/howto/traffic-and-ip/)) pour que le trafic affiché dans vos applications corresponde au panneau.
 
 Après l'achat, vous ne vous connectez pas au serveur et vous n'y installez rien : l'étape suivante, c'est le travail de Codex.
 

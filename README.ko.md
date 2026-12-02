@@ -4,7 +4,7 @@
 
 인터넷 사용이 어려운 나라로 출장을 가도, 평소 쓰던 웹사이트와 AI 도구를 그대로 쓸 수 있습니다.
 
-<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ko-dark.svg"><img src="docs/readme/button-ko-light.svg" alt="단계별 가이드 열기 · airali-vps"></picture></a>
+<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/button-ko-narrow-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/button-ko-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ko-dark.svg"><img src="docs/readme/button-ko-light.svg" width="100%" alt="따라 배우기: 설정하고, 꼭 검증까지 · 배우기 시작 · airali.me/en"></picture></a>
 
 단계별 튜토리얼 웹사이트(영어·중국어): <https://airali.me/en/> (중국어판: <https://airali.me>)
 
@@ -32,7 +32,7 @@ ChatGPT 요금제가 없다면 [튜토리얼 웹사이트](https://airali.me/en/
 
 ### 2. 서버 구매
 
-운영체제는 **Ubuntu 24.04**를 선택하세요. 개통되면 관리 화면에서 세 가지를 적어 두세요: **서버 IP, root 비밀번호(또는 키 파일), SSH 포트**. BandwagonHost라면 **VEID와 API Key**도 적어 두세요(KiwiVM 왼쪽 메뉴의 「API」 페이지, [찾는 방법](https://airali.me/en/howto/traffic-and-ip/)). 그래야 클라이언트에 표시되는 트래픽이 관리 화면과 일치합니다.
+운영체제는 **Ubuntu 24.04**여야 합니다. BandwagonHost는 주문할 때 고를 수 없으니 개통 후 KiwiVM에서 한 번 재설치하세요([방법](https://airali.me/en/guide/2-buy-server/#switch-the-os-to-ubuntu)). 재설치 후에는 새 root 비밀번호를 사용합니다. 개통되면 관리 화면에서 세 가지를 적어 두세요: **서버 IP, root 비밀번호(또는 키 파일), SSH 포트**. BandwagonHost라면 **VEID와 API Key**도 적어 두세요(KiwiVM 왼쪽 메뉴의 「API」 페이지, [찾는 방법](https://airali.me/en/howto/traffic-and-ip/)). 그래야 클라이언트에 표시되는 트래픽이 관리 화면과 일치합니다.
 
 구매한 뒤에는 서버에 로그인하거나 무언가를 설치할 필요가 없습니다. 다음 단계는 Codex가 맡습니다.
 

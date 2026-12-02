@@ -4,7 +4,7 @@
 
 ¿Viajas a un país donde usar internet es complicado? Sigue usando las webs y herramientas de IA de siempre.
 
-<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-es-dark.svg"><img src="docs/readme/button-es-light.svg" alt="Abrir la guía paso a paso · airali-vps"></picture></a>
+<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/button-es-narrow-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/button-es-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-es-dark.svg"><img src="docs/readme/button-es-light.svg" width="100%" alt="Aprende paso a paso: configura y verifica · Empieza a aprender · airali.me/en"></picture></a>
 
 Sitio web con el tutorial paso a paso (en inglés y chino): <https://airali.me/en/> (versión en chino: <https://airali.me>)
 
@@ -32,7 +32,7 @@ Codex es la app de IA de OpenAI; se entra con un plan de pago de ChatGPT. Se ins
 
 ### 2. Compra un servidor
 
-Elige **Ubuntu 24.04** como sistema. Cuando el servidor esté listo, apunta tres datos del panel: **IP del servidor, contraseña de root (o archivo de clave) y puerto SSH**. Si es BandwagonHost, apunta también el **VEID y la API Key** (página «API» del menú izquierdo de KiwiVM, [cómo encontrarlos](https://airali.me/en/howto/traffic-and-ip/)) para que el tráfico que muestran las apps coincida con el panel.
+El sistema debe ser **Ubuntu 24.04**: BandwagonHost no deja elegirlo al hacer el pedido, así que reinstálalo una vez en KiwiVM cuando el servidor esté listo ([cómo](https://airali.me/en/guide/2-buy-server/#switch-the-os-to-ubuntu)) y usa después la nueva contraseña de root. Cuando el servidor esté listo, apunta tres datos del panel: **IP del servidor, contraseña de root (o archivo de clave) y puerto SSH**. Si es BandwagonHost, apunta también el **VEID y la API Key** (página «API» del menú izquierdo de KiwiVM, [cómo encontrarlos](https://airali.me/en/howto/traffic-and-ip/)) para que el tráfico que muestran las apps coincida con el panel.
 
 Después de comprarlo no tienes que entrar en el servidor ni instalar nada en él: el siguiente paso es cosa de Codex.
 

@@ -4,7 +4,7 @@
 
 Travelling to a country where the internet is hard to use? Keep using the websites and AI tools you rely on.
 
-<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-en-dark.svg"><img src="docs/readme/button-en-light.svg" alt="Open the step-by-step guide · airali-vps"></picture></a>
+<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/button-en-narrow-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/button-en-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-en-dark.svg"><img src="docs/readme/button-en-light.svg" width="100%" alt="Learn step by step: set up, then verify · Start learning · airali.me/en"></picture></a>
 
 Step-by-step tutorial website: <https://airali.me/en/> (Chinese version: <https://airali.me>)
 
@@ -32,7 +32,7 @@ No ChatGPT plan? Step 3 on the [tutorial website](https://airali.me/en/guide/3-d
 
 ### 2. Buy a server
 
-Choose **Ubuntu 24.04** as the system. Once the server is ready, write down three things from the control panel: **server IP, root password (or key file) and SSH port**. On BandwagonHost, also note the **VEID and API key** (on the API page in KiwiVM's left menu — [how to find them](https://airali.me/en/howto/traffic-and-ip/)) so the traffic your apps show matches the dashboard.
+The system must be **Ubuntu 24.04**: BandwagonHost doesn't let you pick it when ordering, so reinstall it once in KiwiVM after the server is ready ([how](https://airali.me/en/guide/2-buy-server/#switch-the-os-to-ubuntu)), then use the new root password. Once the server is ready, write down three things from the control panel: **server IP, root password (or key file) and SSH port**. On BandwagonHost, also note the **VEID and API key** (on the API page in KiwiVM's left menu — [how to find them](https://airali.me/en/howto/traffic-and-ip/)) so the traffic your apps show matches the dashboard.
 
 After buying, you don't log in to the server or install anything on it — the next step is Codex's job.
 

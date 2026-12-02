@@ -4,7 +4,7 @@
 
 出差到上网不方便的国家，也能正常用常用的网站和 AI 工具。
 
-<a href="https://airali.me/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-zh-dark.svg"><img src="docs/readme/button-zh-light.svg" alt="打开图文教程 · airali-vps"></picture></a>
+<a href="https://airali.me/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/button-zh-narrow-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/button-zh-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-zh-dark.svg"><img src="docs/readme/button-zh-light.svg" width="100%" alt="跟着教程学，搭好还要验好 · 开始学习 · airali.me"></picture></a>
 
 **图文教程网站：<https://airali.me>**（从买服务器到用上，一步一步讲；还有 How-to、名词解释和常见问题。英文版：<https://airali.me/en/>）
 
@@ -32,7 +32,7 @@ Codex 是 OpenAI 出的 AI 应用，用 ChatGPT 付费账号登录。装在**你
 
 ### 2. 买一台服务器
 
-系统选 **Ubuntu 24.04**。开通后在后台记下三样东西：**服务器 IP、root 密码（或密钥文件）、SSH 端口**。搬瓦工再记下 **VEID 和 API Key**（在 KiwiVM 左侧菜单的「API」页，[怎么找](https://airali.me/howto/traffic-and-ip/)），客户端显示的流量就和后台一致。
+系统要用 **Ubuntu 24.04**：搬瓦工下单时选不了，开通后在 KiwiVM 后台重装一次（[怎么换](https://airali.me/guide/2-buy-server/#把系统换成-ubuntu)），重装后用新的 root 密码。然后在后台记下三样东西：**服务器 IP、root 密码（或密钥文件）、SSH 端口**。搬瓦工再记下 **VEID 和 API Key**（在 KiwiVM 左侧菜单的「API」页，[怎么找](https://airali.me/howto/traffic-and-ip/)），客户端显示的流量就和后台一致。
 
 买完不用登录服务器，也不用在上面装任何东西，下一步交给 Codex。
 

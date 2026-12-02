@@ -4,7 +4,7 @@
 
 Geschäftsreise in ein Land, in dem das Internet schwer nutzbar ist? Nutzen Sie Ihre gewohnten Websites und KI-Tools einfach weiter.
 
-<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-de-dark.svg"><img src="docs/readme/button-de-light.svg" alt="Schritt-für-Schritt-Anleitung öffnen · airali-vps"></picture></a>
+<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/button-de-narrow-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/button-de-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-de-dark.svg"><img src="docs/readme/button-de-light.svg" width="100%" alt="Schritt für Schritt: einrichten, dann prüfen · Jetzt lernen · airali.me/en"></picture></a>
 
 Schritt-für-Schritt-Anleitung als Website (auf Englisch und Chinesisch): <https://airali.me/en/> (chinesische Version: <https://airali.me>)
 
@@ -32,7 +32,7 @@ Kein ChatGPT-Tarif? Schritt 3 auf der [Anleitungs-Website](https://airali.me/en/
 
 ### 2. Server kaufen
 
-Wählen Sie **Ubuntu 24.04** als System. Sobald der Server bereit ist, notieren Sie aus dem Kundenbereich drei Dinge: **Server-IP, root-Passwort (oder Schlüsseldatei) und SSH-Port**. Bei BandwagonHost notieren Sie außerdem **VEID und API Key** (Seite „API“ im linken Menü von KiwiVM, [so finden Sie sie](https://airali.me/en/howto/traffic-and-ip/)), damit der Verbrauch in Ihren Apps mit dem Kundenbereich übereinstimmt.
+Das System muss **Ubuntu 24.04** sein: Bei BandwagonHost lässt es sich bei der Bestellung nicht auswählen; installieren Sie es daher nach der Bereitstellung einmal in KiwiVM neu ([so geht’s](https://airali.me/en/guide/2-buy-server/#switch-the-os-to-ubuntu)) und verwenden Sie danach das neue root-Passwort. Sobald der Server bereit ist, notieren Sie aus dem Kundenbereich drei Dinge: **Server-IP, root-Passwort (oder Schlüsseldatei) und SSH-Port**. Bei BandwagonHost notieren Sie außerdem **VEID und API Key** (Seite „API“ im linken Menü von KiwiVM, [so finden Sie sie](https://airali.me/en/howto/traffic-and-ip/)), damit der Verbrauch in Ihren Apps mit dem Kundenbereich übereinstimmt.
 
 Nach dem Kauf melden Sie sich nicht am Server an und installieren dort nichts – der nächste Schritt ist Sache von Codex.
 

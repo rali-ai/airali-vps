@@ -4,7 +4,7 @@
 
 ネットが使いにくい国へ出張しても、いつものウェブサイトや AI ツールをそのまま使えます。
 
-<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ja-dark.svg"><img src="docs/readme/button-ja-light.svg" alt="手順ガイドを開く · airali-vps"></picture></a>
+<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/button-ja-narrow-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/button-ja-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ja-dark.svg"><img src="docs/readme/button-ja-light.svg" width="100%" alt="手順どおりに学ぶ：設定して、必ず検証 · 学習を始める · airali.me/en"></picture></a>
 
 手順を追ったチュートリアルサイト（英語・中国語）：<https://airali.me/en/>（中国語版：<https://airali.me>）
 
@@ -32,7 +32,7 @@ ChatGPT のプランがない場合は、[チュートリアルサイト](https:
 
 ### 2. サーバーを買う
 
-OS は **Ubuntu 24.04** を選んでください。開通したら管理画面で 3 つをメモします：**サーバー IP、root パスワード（または鍵ファイル）、SSH ポート**。BandwagonHost の場合は **VEID と API Key** もメモしておきます（KiwiVM 左メニューの「API」ページ、[探し方](https://airali.me/en/howto/traffic-and-ip/)）。クライアントに表示される転送量が管理画面と一致するようになります。
+OS は **Ubuntu 24.04** が必要です。BandwagonHost は注文時に選べないので、開通後に KiwiVM で一度再インストールしてください（[手順](https://airali.me/en/guide/2-buy-server/#switch-the-os-to-ubuntu)）。再インストール後は新しい root パスワードを使います。開通したら管理画面で 3 つをメモします：**サーバー IP、root パスワード（または鍵ファイル）、SSH ポート**。BandwagonHost の場合は **VEID と API Key** もメモしておきます（KiwiVM 左メニューの「API」ページ、[探し方](https://airali.me/en/howto/traffic-and-ip/)）。クライアントに表示される転送量が管理画面と一致するようになります。
 
 購入後は、サーバーにログインしたり何かをインストールしたりする必要はありません。次のステップは Codex の仕事です。
 

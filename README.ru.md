@@ -4,7 +4,7 @@
 
 Едете в командировку в страну, где интернетом пользоваться сложно? Продолжайте пользоваться привычными сайтами и инструментами ИИ.
 
-<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ru-dark.svg"><img src="docs/readme/button-ru-light.svg" alt="Открыть пошаговое руководство · airali-vps"></picture></a>
+<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/button-ru-narrow-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/button-ru-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ru-dark.svg"><img src="docs/readme/button-ru-light.svg" width="100%" alt="Учитесь по шагам: настройте и проверьте · Начать обучение · airali.me/en"></picture></a>
 
 Сайт с пошаговым руководством (на английском и китайском): <https://airali.me/en/> (китайская версия: <https://airali.me>)
 
@@ -32,7 +32,7 @@ Codex — это ИИ-приложение от OpenAI; входить в нег
 
 ### 2. Купите сервер
 
-Выберите систему **Ubuntu 24.04**. Когда сервер будет готов, запишите из панели управления три вещи: **IP сервера, пароль root (или файл ключа) и порт SSH**. Если это BandwagonHost, запишите ещё **VEID и API Key** (страница «API» в левом меню KiwiVM, [как найти](https://airali.me/en/howto/traffic-and-ip/)), чтобы трафик в приложениях совпадал с панелью.
+Нужна система **Ubuntu 24.04**: в BandwagonHost её нельзя выбрать при заказе, поэтому после выдачи сервера один раз переустановите её в KiwiVM ([как это сделать](https://airali.me/en/guide/2-buy-server/#switch-the-os-to-ubuntu)) и дальше используйте новый пароль root. Когда сервер будет готов, запишите из панели управления три вещи: **IP сервера, пароль root (или файл ключа) и порт SSH**. Если это BandwagonHost, запишите ещё **VEID и API Key** (страница «API» в левом меню KiwiVM, [как найти](https://airali.me/en/howto/traffic-and-ip/)), чтобы трафик в приложениях совпадал с панелью.
 
 После покупки заходить на сервер и что-то на него ставить не нужно — следующий шаг сделает Codex.
 

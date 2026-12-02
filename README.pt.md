@@ -4,7 +4,7 @@
 
 Vai viajar para um país onde é difícil usar a internet? Continue usando os sites e as ferramentas de IA de sempre.
 
-<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-pt-dark.svg"><img src="docs/readme/button-pt-light.svg" alt="Abrir o guia passo a passo · airali-vps"></picture></a>
+<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/button-pt-narrow-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/button-pt-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-pt-dark.svg"><img src="docs/readme/button-pt-light.svg" width="100%" alt="Aprenda passo a passo: configure e verifique · Começar a aprender · airali.me/en"></picture></a>
 
 Site com o tutorial passo a passo (em inglês e chinês): <https://airali.me/en/> (versão em chinês: <https://airali.me>)
 
@@ -32,7 +32,7 @@ Não tem plano do ChatGPT? O passo 3 do [site do tutorial](https://airali.me/en/
 
 ### 2. Compre um servidor
 
-Escolha **Ubuntu 24.04** como sistema. Quando o servidor estiver pronto, anote três coisas do painel: **IP do servidor, senha de root (ou arquivo de chave) e porta SSH**. No BandwagonHost, anote também o **VEID e a API Key** (página “API” no menu esquerdo do KiwiVM, [como encontrar](https://airali.me/en/howto/traffic-and-ip/)) para que o tráfego mostrado nos apps bata com o painel.
+O sistema precisa ser **Ubuntu 24.04**: o BandwagonHost não deixa escolhê-lo no pedido, então reinstale-o uma vez no KiwiVM quando o servidor estiver pronto ([como fazer](https://airali.me/en/guide/2-buy-server/#switch-the-os-to-ubuntu)) e use depois a nova senha de root. Quando o servidor estiver pronto, anote três coisas do painel: **IP do servidor, senha de root (ou arquivo de chave) e porta SSH**. No BandwagonHost, anote também o **VEID e a API Key** (página “API” no menu esquerdo do KiwiVM, [como encontrar](https://airali.me/en/howto/traffic-and-ip/)) para que o tráfego mostrado nos apps bata com o painel.
 
 Depois da compra, você não entra no servidor nem instala nada nele — o próximo passo é com o Codex.
 

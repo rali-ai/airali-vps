@@ -6,7 +6,7 @@
 
 هل تسافر إلى بلد يصعب فيه استخدام الإنترنت؟ يمكنك الاستمرار في استخدام المواقع وأدوات الذكاء الاصطناعي التي تعتمد عليها.
 
-<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ar-dark.svg"><img src="docs/readme/button-ar-light.svg" alt="افتح الدليل خطوة بخطوة · airali-vps"></picture></a>
+<a href="https://airali.me/en/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/button-ar-narrow-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/button-ar-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/button-ar-dark.svg"><img src="docs/readme/button-ar-light.svg" width="100%" alt="تعلّم خطوة بخطوة: أعِدّ ثم تحقّق · ابدأ التعلّم · airali.me/en"></picture></a>
 
 موقع شرح خطوة بخطوة (بالإنجليزية والصينية): <https://airali.me/en/> (النسخة الصينية: <https://airali.me>)
 
@@ -34,7 +34,7 @@ Codex تطبيق ذكاء اصطناعي من OpenAI، تسجّل الدخول �
 
 ### 2. اشترِ خادمًا
 
-اختر نظام **Ubuntu 24.04**. بعد تفعيل الخادم دوّن من لوحة التحكم ثلاثة أشياء: **عنوان IP للخادم، وكلمة مرور root (أو ملف المفتاح)، ومنفذ SSH**. وإن كان خادمك من BandwagonHost فدوّن أيضًا **VEID و API Key** (صفحة «API» في القائمة اليسرى في KiwiVM، [طريقة العثور عليهما](https://airali.me/en/howto/traffic-and-ip/))، لتتطابق أرقام البيانات في التطبيقات مع لوحة التحكم.
+يجب أن يكون النظام **Ubuntu 24.04**: لا يتيح BandwagonHost اختياره عند الطلب، لذا أعد تثبيته مرة واحدة من KiwiVM بعد تفعيل الخادم ([الطريقة](https://airali.me/en/guide/2-buy-server/#switch-the-os-to-ubuntu))، ثم استخدم كلمة مرور root الجديدة. بعد تفعيل الخادم دوّن من لوحة التحكم ثلاثة أشياء: **عنوان IP للخادم، وكلمة مرور root (أو ملف المفتاح)، ومنفذ SSH**. وإن كان خادمك من BandwagonHost فدوّن أيضًا **VEID و API Key** (صفحة «API» في القائمة اليسرى في KiwiVM، [طريقة العثور عليهما](https://airali.me/en/howto/traffic-and-ip/))، لتتطابق أرقام البيانات في التطبيقات مع لوحة التحكم.
 
 بعد الشراء لا تحتاج إلى الدخول إلى الخادم ولا إلى تثبيت أي شيء عليه؛ الخطوة التالية مهمة Codex.
 

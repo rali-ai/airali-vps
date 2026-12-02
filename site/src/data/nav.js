@@ -1,5 +1,6 @@
 // 站点结构的唯一来源：左侧导航、首页路线图、上一步 / 下一步、How-to 目录、搜索都从这里读。
 // ready: false 的页面还没写，导航里显示「编写中」，不给链接。
+// optional: true 是选修课：导航和路线图里标「选修」，主线的上一步 / 下一步跳过它，页面开头建议跳过。
 
 const BASE = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
 /** 当前页面的语言：/en/ 下是英文，其余是中文 */
@@ -17,14 +18,17 @@ export const t = (x, key, lang) => (lang === "en" && x.en && x.en[key] !== undef
 export const STEPS = [
   { n: 0, slug: "0-prepare", title: "准备", minutes: "读 10 分钟", ready: true, sum: "需要什么、花多少钱、要多久", en: { title: "Get ready", minutes: "10-minute read", sum: "What you need, what it costs, how long it takes" } },
   { n: 1, slug: "1-ai-assistant", title: "在电脑上装 Codex", minutes: "10 分钟", ready: true, sum: "在你自己的电脑上装 Codex，登录后测一句；没有 ChatGPT 账号也能走手动路线", en: { title: "Install Codex on your computer", minutes: "10 minutes", sum: "Install Codex on your own computer, sign in and send one test; no ChatGPT plan? Take the manual route" } },
-  { n: 2, slug: "2-buy-server", title: "买服务器", minutes: "20–30 分钟", ready: true, sum: "选商家和套餐，系统选 Ubuntu，记下 IP 和密码；服务器上什么都不用装", en: { title: "Buy a server", minutes: "20–30 minutes", sum: "Pick a provider and plan, choose Ubuntu, note the IP and password; nothing to install on the server" } },
+  { n: 2, slug: "2-buy-server", title: "买服务器", minutes: "20–30 分钟", ready: true, sum: "选商家和套餐，在后台把系统换成 Ubuntu，记下 IP 和密码；服务器上什么都不用装", en: { title: "Buy a server", minutes: "20–30 minutes", sum: "Pick a provider and plan, switch the OS to Ubuntu in the dashboard, note the IP and password; nothing to install on the server" } },
   { n: 3, slug: "3-deploy", title: "配置服务器", minutes: "约 10 分钟", ready: true, sum: "把信息发给电脑上的 AI，它远程配好；或者自己照着敲命令", en: { title: "Configure the server", minutes: "About 10 minutes", sum: "Give the details to the AI on your computer and it sets the server up remotely — or type the commands yourself" } },
   { n: 4, slug: "4-clients", title: "装客户端", minutes: "10 分钟", ready: true, sum: "电脑 Clash Verge、iPhone Shadowrocket、安卓、路由器", en: { title: "Install the apps", minutes: "10 minutes", sum: "Clash Verge on computers, Shadowrocket on iPhone, Android, routers" } },
   { n: 5, slug: "5-verify", title: "检查通没通", minutes: "5 分钟", ready: true, sum: "看出口 IP，查 DNS 和 WebRTC 泄露", en: { title: "Check it works", minutes: "5 minutes", sum: "Check your exit IP, DNS leaks and WebRTC leaks" } },
-  { n: 6, slug: "6-ai-api", title: "用自己的 AI 接口", minutes: "15 分钟", ready: true, sum: "CLIProxyAPI 是什么、怎么加账号、怎么接到工具里", en: { title: "Use your own AI API", minutes: "15 minutes", sum: "What CLIProxyAPI is, adding accounts, connecting tools" } },
+  { n: 6, slug: "6-ai-api", title: "用自己的 AI 接口", minutes: "15 分钟", ready: true, optional: true, deeper: "/howto/cpa-add-account/", sum: "CLIProxyAPI 是什么、怎么加账号、怎么接到工具里", en: { title: "Use your own AI API", minutes: "15 minutes", sum: "What CLIProxyAPI is, adding accounts, connecting tools" } },
   { n: 7, slug: "7-daily", title: "日常使用和维护", minutes: "随用随看", ready: true, sum: "体检服务器、出差前检查、流量和续费", en: { title: "Everyday use and upkeep", minutes: "Whenever needed", sum: "Health checks, before you travel, traffic and renewals" } },
 ];
 export const stepHref = (s, lang = "zh") => link(`/guide/${s.slug}/`, lang);
+/** 主线上的前一步、后一步：跳过选修课 */
+export const mainPrev = (n) => STEPS.filter((s) => s.n < n && !s.optional).at(-1);
+export const mainNext = (n) => STEPS.find((s) => s.n > n && !s.optional);
 
 export const HOWTO = [
   { group: "账号和付款", en: { group: "Accounts and payment" }, items: [
