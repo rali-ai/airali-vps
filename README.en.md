@@ -86,9 +86,11 @@ git clone https://github.com/rali-ai/airali-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R airali-vps/skills/airali-vps ~/.claude/skills/
 cp -R airali-vps/skills/airali-vps ~/.codex/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-After that, just tell the AI "use airali-vps to set up my new server" and it will ask you for the server details.
+After that, tell the AI "use airali-vps to set up my new server" and it will ask for the server details. `xiaoxiaodong-computer` is an upstream computer check for a Los Angeles profile (in testing); use it only if that profile applies to you.
 
 </details>
 
@@ -99,10 +101,24 @@ After that, just tell the AI "use airali-vps to set up my new server" and it wil
 - **Router (OpenClash)**: the same Clash subscription URL works, so every device at home uses the line. Add it under Config Subscribe (don't upload the YAML file, or the usage bar won't show and rules won't auto-update), turn off online subscription conversion, and use the Meta core.
 - **Already using v2rayN (Windows / Mac / Linux)**: it works, but only as a fallback. Import the subscription URL from the "Shadowrocket (iPhone)" row (not the Clash row), pick the "bypass mainland China" routing, and turn on TUN against WebRTC leaks. That subscription has only the nodes — none of the AI routing or WeChat-direct rules — so Clash Verge Rev remains the recommended desktop app. See the [v2rayN guide](https://airali.me/en/howto/v2rayn/).
 
-Then open <https://ip.net.coffee/claude/>. If it shows your server's IP, you're connected. While you're there, check two things:
+For a Los Angeles route, you can open the upstream [XXD Network Check](https://check.xiaoxiaodong.ai/?lang=en). Its 100-point score targets a local user in Los Angeles. For every region, first check DNS, WebRTC and the actual exit IP (check WebRTC on a computer).
 
-1. **Leaks first**: the DNS exit is not in China, and WebRTC's UDP exit is your server's IP (check on a computer).
-2. **Then the Claude AI trust score**: if it's below 70, you can email your provider (for example BandwagonHost) to cancel this server, buy a new one, deploy it and test again. Once it's 70 or above, you're set. You can copy [these email templates](https://airali.me/en/howto/refund-rebuy/).
+> This external checker belongs to the upstream author. Its 100-point target assumes a Los Angeles DMIT/BandwagonHost profile. For other locations or providers, check DNS, WebRTC and your actual exit IP; do not change your time zone just to chase the score.
+
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-en-dark.svg"><img src="docs/readme/check-en-light.svg" width="480" alt="Optional Los Angeles network check · upstream external site"></picture></a></p>
+
+**Los Angeles profile only: want to try the upstream computer check? (In testing)** If you have Codex, send it the text below. It should list proposed changes and wait for your approval. Changes may affect your time zone, browser language and system IPv6. Install Clash Verge and import your subscription first.
+
+```text
+I use a Los Angeles DMIT/BandwagonHost route. Please use the upstream xiaoxiaodong-computer test plan to check this computer. Explain the impact of each proposed change and wait for my approval before making it.
+
+Plan: https://github.com/rali-ai/airali-vps
+First download this project to my computer and read skills/xiaoxiaodong-computer/SKILL.md in full.
+Follow its steps and rules exactly, and use the project's scripts to check and make changes.
+Before changing any setting, show me the list of changes first and wait for me to agree.
+If you can't run commands on my computer, tell me right away instead of making me type commands one by one.
+Please talk to me in English.
+```
 
 ## Before you travel
 

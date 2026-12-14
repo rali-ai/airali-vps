@@ -4,7 +4,7 @@ slug: install-skill
 time: 2 分钟
 for: 经常配服务器的人
 step: 1
-description: 把 airali-vps 装成 Claude Code / Codex 的 skill，以后一句话就能配新服务器。
+description: 安装 airali-vps 服务器部署 skill；上游洛杉矶电脑检查 skill 可选。
 ---
 import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
@@ -16,6 +16,8 @@ import Tabs from "../../components/Tabs.astro";
 
 装成 skill 以后，不用每次复制一大段话。直接对 AI 说「用 airali-vps 帮我配置新买的服务器」，它会自己问你要服务器信息。
 
+另一个 skill `xiaoxiaodong-computer` 由上游作者提供，仍在测试中。它只适合明确要用洛杉矶 DMIT／搬瓦工场景的人；其他地区的 VPS 不需要追检测站的 100 分。使用前先看清它计划改动的电脑设置。
+
 **第一次用可以不装**：第 3 步那段话会让 AI 自己下载方案。
 
 ## 安装
@@ -25,9 +27,11 @@ import Tabs from "../../components/Tabs.astro";
 <Copy id="skill" lang="bash" title="下载方案并装成 skill" code={`git clone https://github.com/rali-ai/airali-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R airali-vps/skills/airali-vps ~/.claude/skills/
-cp -R airali-vps/skills/airali-vps ~/.codex/skills/`} />
+cp -R airali-vps/skills/airali-vps ~/.codex/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.codex/skills/`} />
 
-只用其中一个 AI 助手的话，另一行 `cp` 不运行也行。
+只用其中一个 AI 助手的话，带另一个目录的 `cp` 不运行也行。`xiaoxiaodong-computer` 的两行复制命令也是可选的；安装它不会自动修改电脑。
 
 ## 以后怎么更新
 
@@ -35,7 +39,9 @@ cp -R airali-vps/skills/airali-vps ~/.codex/skills/`} />
 
 <Copy id="skill-up" lang="bash" title="更新 skill" code={`cd airali-vps && git pull && cd ..
 cp -R airali-vps/skills/airali-vps ~/.claude/skills/
-cp -R airali-vps/skills/airali-vps ~/.codex/skills/`} />
+cp -R airali-vps/skills/airali-vps ~/.codex/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.codex/skills/`} />
 
 <Callout type="ok">
 重新打开 AI 助手，说「用 airali-vps 帮我检查服务器」，它能认出这个 skill。

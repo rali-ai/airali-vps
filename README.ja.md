@@ -86,9 +86,11 @@ git clone https://github.com/rali-ai/airali-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R airali-vps/skills/airali-vps ~/.claude/skills/
 cp -R airali-vps/skills/airali-vps ~/.codex/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-以後は AI に「airali-vps で新しいサーバーを設定して」と言うだけで、必要な情報を AI が聞いてきます。
+以後は AI に「airali-vps で新しいサーバーを設定して」と言うだけで、必要な情報を AI が聞いてきます。パソコンを XXD ネットワークチェックで 100 点にしたいときは、「xiaoxiaodong-computer でパソコンを 100 点に調整して」と言ってください（テスト中）。
 
 </details>
 
@@ -99,7 +101,24 @@ cp -R airali-vps/skills/airali-vps ~/.codex/skills/
 - **ルーター（OpenClash）**：同じ Clash 購読 URL がそのまま使え、家中の端末がこの回線を通ります。「設定の購読」に URL を追加してください（YAML ファイルをアップロードすると、通信量が表示されずルールも自動更新されません）。「オンライン購読変換」はオフ、コアは Meta を選びます。
 - **すでに v2rayN を使っている場合（Windows / Mac / Linux）**：使えますが、あくまで代替です。「Shadowrocket（iPhone）」の行の購読 URL を読み込み（Clash の行ではありません）、ルーティングは「中国本土をバイパス」を選び、WebRTC 漏洩対策に TUN をオンにします。この購読はノードだけで、AI の振り分けや WeChat 直結のルールは入っていないため、パソコンでは引き続き Clash Verge Rev をおすすめします。詳しくは [v2rayN ガイド](https://airali.me/en/howto/v2rayn/)（英語）。
 
-最後に <https://ip.net.coffee/claude/> を開き、自分のサーバーの IP が表示されればつながっています。
+最後に XXD ネットワークチェック <https://check.xiaoxiaodong.ai/?lang=ja> を開きます。十数秒で、自分のネットワークがロサンゼルスの現地ユーザーにどれだけ近いかを 100 点満点で判定してくれます。最も大事なのは漏洩がないことで、「DNS の漏洩がなく、IP を取得できる」「WebRTC の漏洩がなく、IP を取得できる」のどちらも加点されていることを確認してください（WebRTC はパソコンで確認）。
+
+> この外部チェックサイトは上流作者のサービスです。100 点の基準はロサンゼルスの DMIT／BandwagonHost 向けです。他の地域では DNS・WebRTC・実際の出口 IP を確認し、点数のためだけにタイムゾーンを変更しないでください。
+
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=ja"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-ja-dark.svg"><img src="docs/readme/check-ja-light.svg" width="480" alt="Optional Los Angeles network check · upstream external site"></picture></a></p>
+
+**100 点に届かず、自分で設定を変えたくないですか？（テスト中）** パソコンに Codex を入れている場合は、下の文章を送ってください。まずチェックを行い、変更する箇所を一覧にしてくれます。あなたが同意してから作業を始めます。タイムゾーン、ブラウザの第一言語、システムの IPv6 は Codex が変更します。Clash Verge のスイッチと位置情報は自分でクリックします（どこを押すかは教えてくれます）。最後に XXD ネットワークチェックで点数を確認します。Clash Verge は先に自分でインストールし、購読を読み込んでおいてください。
+
+```text
+「airali VPS」方式で、このパソコンを XXD ネットワークチェックで 100 点になるよう調整してください。
+
+方式：https://github.com/rali-ai/airali-vps
+まずこのプロジェクトを私のパソコンにダウンロードし、skills/xiaoxiaodong-computer/SKILL.md を最後まで読んでください。
+その手順とルールに厳密に従い、プロジェクトのスクリプトでチェックと変更を行ってください。
+設定を変更する前に、変更する項目の一覧を私に伝え、私が同意してから進めてください。
+私のパソコンでコマンドを実行できない場合は、そのまま教えてください。コマンドを 1 つずつ手動で入力させないでください。
+やり取りは日本語でお願いします。
+```
 
 ## 出張の前に
 

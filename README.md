@@ -85,9 +85,11 @@ git clone https://github.com/rali-ai/airali-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R airali-vps/skills/airali-vps ~/.claude/skills/
 cp -R airali-vps/skills/airali-vps ~/.codex/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-以后对 AI 说"用 airali-vps 帮我配置新买的服务器"就行，它会自己问你要服务器信息。
+以后对 AI 说"用 airali-vps 帮我配置新买的服务器"就行，它会自己问你要服务器信息。`xiaoxiaodong-computer` 是上游的洛杉矶场景电脑检查工具（测试中），只有需要这套场景时再使用。
 
 </details>
 
@@ -98,10 +100,23 @@ cp -R airali-vps/skills/airali-vps ~/.codex/skills/
 - **软路由（OpenClash）**：同一个 Clash 订阅地址就能用，家里所有设备都走这条线路。在「配置订阅」里添加地址（别上传 yaml 文件，否则看不到流量用量，规则也不会自动更新），关闭「在线订阅转换」，内核选 Meta。
 - **已经在用 v2rayN（Windows / Mac / Linux）**：也能用，但只是备选。导入「Shadowrocket（iPhone）」那一行的订阅地址（不是 Clash 那一行），路由选「绕过大陆」，打开 TUN 防 WebRTC 泄露。这个订阅只有节点，没有 AI 分流、微信直连这些规则，所以电脑上仍然首推 Clash Verge Rev。详见 [v2rayN 教程](https://airali.me/howto/v2rayn/)。
 
-导入后打开 <https://ip.net.coffee/claude/>，显示的是你服务器的 IP 就说明通了。顺便看两处：
+如果使用洛杉矶线路，可打开上游的小小东网络自检 <https://check.xiaoxiaodong.ai/>。它会按洛杉矶本地用户场景给出 100 分制结果。所有地区都应先核对是否泄露：DNS、WebRTC 和实际出口 IP（WebRTC 在电脑上检查）。
 
-1. **先看有没有泄露**：DNS 出口不在中国，WebRTC 的 UDP 出口是你服务器的 IP（电脑上看）。
-2. **再看「Claude AI 信任评分」**：低于 70 分的话，可以发邮件给服务商（比如搬瓦工）退掉这台，重新买一台，部署好再测一次，到 70 分以上就行。邮件可以直接复制 [这几段模板](https://airali.me/howto/refund-rebuy/)。
+> 这是上游作者运营的外部检测站。100 分按洛杉矶 DMIT／搬瓦工场景设计；使用其他地区或服务商时，请核对 DNS、WebRTC 和实际出口，不要为了追总分改成洛杉矶时区。
+
+<p align="center"><a href="https://check.xiaoxiaodong.ai/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-zh-dark.svg"><img src="docs/readme/check-zh-light.svg" width="480" alt="Optional Los Angeles network check · upstream external site"></picture></a></p>
+
+**仅限洛杉矶场景：没到 100 分又想试用上游电脑检查工具？（测试中）** 电脑上装了 Codex 的话，把下面这段话发给它。它会先列出要改的设置，等你同意后再动手；改动可能涉及时区、浏览器语言和系统 IPv6。Clash Verge 要先自己装好、导入订阅。
+
+```text
+我使用洛杉矶 DMIT／搬瓦工线路，请按上游 xiaoxiaodong-computer 的测试方案检查这台电脑。先说明每项拟改设置的影响，得到我同意后再操作。
+
+方案地址：https://github.com/rali-ai/airali-vps
+请先把这个项目下载到本机，完整阅读 skills/xiaoxiaodong-computer/SKILL.md，
+严格按里面的步骤和规则，用项目里的脚本检查和修改。
+改任何设置之前，先把要改的清单告诉我，等我同意。
+如果你不能在我的电脑上执行命令，请直接告诉我，不要让我一条条手动敲命令。
+```
 
 更详细的设置见 [客户端与使用建议](./docs/客户端与使用建议.md)。
 

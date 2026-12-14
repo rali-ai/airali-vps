@@ -85,9 +85,11 @@ git clone https://github.com/rali-ai/airali-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R airali-vps/skills/airali-vps ~/.claude/skills/
 cp -R airali-vps/skills/airali-vps ~/.codex/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-이후 AI에게 "airali-vps로 새 서버를 설정해 줘"라고만 하면, 필요한 서버 정보를 AI가 물어봅니다.
+이후 AI에게 "airali-vps로 새 서버를 설정해 줘"라고만 하면, 필요한 서버 정보를 AI가 물어봅니다. 컴퓨터를 점검 사이트 100점으로 맞추고 싶다면 "xiaoxiaodong-computer로 컴퓨터를 100점으로 맞춰 줘"라고 말하세요(테스트 중).
 
 </details>
 
@@ -98,7 +100,24 @@ cp -R airali-vps/skills/airali-vps ~/.codex/skills/
 - **공유기(OpenClash)**: 같은 Clash 구독 주소를 그대로 쓸 수 있어 집 안의 모든 기기가 이 회선을 씁니다. '구성 구독'에 주소를 추가하세요(YAML 파일을 업로드하면 사용량이 표시되지 않고 규칙도 자동 업데이트되지 않습니다). '온라인 구독 변환'은 끄고 코어는 Meta를 고르세요.
 - **이미 v2rayN을 쓰고 있다면 (Windows / Mac / Linux)**: 사용할 수 있지만 대안일 뿐입니다. "Shadowrocket (iPhone)" 줄의 구독 주소를 가져오고(Clash 줄이 아님), 라우팅은 "중국 본토 우회"를 고르고, WebRTC 유출을 막도록 TUN을 켜세요. 이 구독에는 노드만 있고 AI 분류나 WeChat 직결 규칙이 없으므로, 컴퓨터에서는 계속 Clash Verge Rev를 권장합니다. 자세한 내용은 [v2rayN 가이드](https://airali.me/en/howto/v2rayn/)(영어).
 
-그다음 <https://ip.net.coffee/claude/>를 열어 내 서버의 IP가 보이면 연결된 것입니다.
+그다음 XXD 네트워크 점검(<https://check.xiaoxiaodong.ai/?lang=ko>)을 엽니다. 십여 초 만에 내 네트워크가 로스앤젤레스 현지 사용자처럼 보이는지 100점 만점으로 확인해 줍니다. 가장 중요한 것은 유출이 없는 것이므로 "DNS 유출 없음, IP 확인됨"과 "WebRTC 유출 없음, IP 확인됨" 두 항목 모두 점수를 받았는지 확인하세요(WebRTC는 컴퓨터에서 확인).
+
+> 이 외부 검사 사이트는 원본 프로젝트 운영자의 서비스입니다. 100점 기준은 로스앤젤레스의 DMIT/밴드왜건호스트 회선을 대상으로 합니다. 다른 지역에서는 DNS, WebRTC 및 실제 출구 IP를 확인하고, 점수 때문에 시간대를 바꾸지 마세요.
+
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=ko"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-ko-dark.svg"><img src="docs/readme/check-ko-light.svg" width="480" alt="Optional Los Angeles network check · upstream external site"></picture></a></p>
+
+**100점이 안 나오는데 직접 바꾸고 싶지 않나요? (테스트 중)** 컴퓨터에 Codex가 설치되어 있다면 아래 문구를 보내세요. Codex가 먼저 점검해 바꿀 항목을 알려 주고, 동의하면 작업을 시작합니다. 시간대, 브라우저 기본 언어, 시스템 IPv6는 Codex가 바꿉니다. Clash Verge 스위치와 위치 서비스는 직접 클릭해야 하며, 어디를 누를지는 Codex가 알려 줍니다. 마지막으로 점검 사이트에서 점수를 확인합니다. Clash Verge는 먼저 직접 설치하고 구독을 가져와 두세요.
+
+```text
+「airali VPS」 방식으로 이 컴퓨터를 XXD 네트워크 점검 100점으로 맞춰 주세요.
+
+방식 주소: https://github.com/rali-ai/airali-vps
+먼저 이 프로젝트를 내 컴퓨터에 내려받고 skills/xiaoxiaodong-computer/SKILL.md를 끝까지 읽은 뒤,
+그 단계와 규칙을 그대로 따라 프로젝트의 스크립트로 점검하고 수정해 주세요.
+어떤 설정이든 바꾸기 전에 바꿀 항목 목록을 먼저 알려 주고, 제가 동의할 때까지 기다려 주세요.
+내 컴퓨터에서 명령을 실행할 수 없다면 바로 알려 주세요. 명령을 하나씩 직접 입력하게 하지 마세요.
+대화는 한국어로 해 주세요.
+```
 
 ## 출장 전에
 

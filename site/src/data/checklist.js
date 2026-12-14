@@ -14,12 +14,12 @@ export const CHECK_GROUPS = [
       en: { text: "On every new Wi-Fi, I recheck the network exit and leaks", short: "Network check", hint: "You can use the upstream author's external site check.xiaoxiaodong.ai, then verify against this guide.", href: "https://check.xiaoxiaodong.ai/?lang=en" } },
   ]},
   { id: "computer", title: "电脑设置", en: { title: "Your computer" }, items: [
-    { id: "timezone", text: "电脑时区改成了服务器所在地", short: "时区", hint: "服务器在洛杉矶，就改成洛杉矶。",
-      en: { text: "My computer's time zone matches the server's location", short: "Time zone", hint: "Server in Los Angeles? Set Los Angeles." } },
+    { id: "timezone", text: "电脑时区改成了服务器所在地", short: "时区", hint: "服务器在洛杉矶，就改成洛杉矶。Windows 还要打开「自动调整为夏令时」。", href: "/guide/5-verify/#卡住了",
+      en: { text: "My computer's time zone matches the server's location", short: "Time zone", hint: "Server in Los Angeles? Set Los Angeles. On Windows, also turn on \"Adjust for daylight saving time automatically\".", href: "/guide/5-verify/#stuck" } },
     { id: "language", text: "浏览器的第一语言是英语", short: "浏览器语言",
       en: { text: "My browser's first language is English", short: "Browser language" } },
-    { id: "desktop-only", text: "不用手机版，只用电脑版", short: "只用电脑版", href: "/faq/#asked-12",
-      en: { text: "No mobile apps — desktop only", short: "Desktop only" } },
+    { id: "desktop-only", text: "手机使用前也检查出口和泄露", short: "手机网络", hint: "按第 5 步检查手机的出口 IP、DNS 和 WebRTC；洛杉矶 100 分仅适用于对应方案。", href: "/guide/5-verify/",
+      en: { text: "Check the phone's exit and leaks before use", short: "Phone network", hint: "Follow step 5 to check exit IP, DNS and WebRTC; the Los Angeles score applies only to that setup." } },
   ]},
   { id: "account", title: "账号和付款", en: { title: "Accounts and payment" }, items: [
     { id: "new-network", text: "账号是在这个新网络下注册的", short: "新网络注册", href: "/howto/gmail/",

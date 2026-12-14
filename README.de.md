@@ -86,9 +86,11 @@ git clone https://github.com/rali-ai/airali-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R airali-vps/skills/airali-vps ~/.claude/skills/
 cp -R airali-vps/skills/airali-vps ~/.codex/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-Danach genügt es, der KI „richte meinen neuen Server mit airali-vps ein“ zu sagen; die nötigen Angaben fragt sie selbst ab.
+Danach genügt es, der KI „richte meinen neuen Server mit airali-vps ein“ zu sagen; die nötigen Angaben fragt sie selbst ab. Um Ihren Computer im XXD Netz-Check auf 100 Punkte zu bringen, sagen Sie „bring meinen Computer mit xiaoxiaodong-computer auf 100 Punkte“ (in der Testphase).
 
 </details>
 
@@ -99,7 +101,24 @@ Danach genügt es, der KI „richte meinen neuen Server mit airali-vps ein“ zu
 - **Router (OpenClash)**: dieselbe Clash-Abo-URL funktioniert, so nutzen alle Geräte zu Hause die Leitung. Unter Konfigurations-Abo hinzufügen (die YAML-Datei nicht hochladen, sonst fehlt die Verbrauchsanzeige und die Regeln aktualisieren sich nicht), die Online-Abo-Konvertierung ausschalten und den Meta-Kern verwenden.
 - **Sie nutzen bereits v2rayN (Windows / Mac / Linux)**: funktioniert, aber nur als Ausweichlösung. Importieren Sie die Abo-URL aus der Zeile „Shadowrocket (iPhone)“ (nicht die Clash-Zeile), wählen Sie das Routing „Festlandchina umgehen“ und schalten Sie TUN gegen WebRTC-Lecks ein. Dieses Abo enthält nur die Knoten, ohne KI-Routing und WeChat-Direktregeln – deshalb bleibt Clash Verge Rev die Empfehlung am Computer. Siehe [v2rayN-Anleitung](https://airali.me/en/howto/v2rayn/) (Englisch).
 
-Öffnen Sie dann <https://ip.net.coffee/claude/>. Wird die IP Ihres Servers angezeigt, sind Sie verbunden.
+Öffnen Sie dann den XXD Netz-Check unter <https://check.xiaoxiaodong.ai/?lang=de>. In etwa fünfzehn Sekunden prüft er auf einer Skala bis 100, wie sehr Ihre Verbindung nach einem lokalen Nutzer in Los Angeles aussieht. Am wichtigsten ist, dass es keine Lecks gibt: Sowohl „Kein DNS-Leak und die DNS-IP wurde gefunden“ als auch „Kein WebRTC-Leak und die WebRTC-IP wurde gefunden“ sollten Punkte bekommen (WebRTC am Computer prüfen).
+
+> Dieser externe Check stammt vom ursprünglichen Autor. Das 100-Punkte-Ziel setzt einen DMIT/BandwagonHost-Server in Los Angeles voraus. Prüfen Sie bei anderen Standorten DNS, WebRTC und die tatsächliche Ausgangs-IP; ändern Sie die Zeitzone nicht nur für die Punktzahl.
+
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=de"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-de-dark.svg"><img src="docs/readme/check-de-light.svg" width="480" alt="Optional Los Angeles network check · upstream external site"></picture></a></p>
+
+**Noch keine 100 Punkte, und Sie möchten es nicht selbst ändern? (In der Testphase)** Wenn Codex auf Ihrem Computer installiert ist, senden Sie ihm den Text unten. Es prüft zuerst alles, listet die nötigen Änderungen auf und legt erst los, wenn Sie zustimmen: Zeitzone, erste Browsersprache und System-IPv6 ändert es selbst; Schalter in Clash Verge und Standort klicken Sie selbst an – es sagt Ihnen, wo Sie klicken müssen; zum Schluss prüfen Sie die Punktzahl im XXD Netz-Check. Installieren Sie Clash Verge vorher selbst und importieren Sie Ihr Abo.
+
+```text
+Bitte stelle diesen Computer nach dem Plan „airali VPS“ so ein, dass er im XXD Netz-Check 100 Punkte erreicht.
+
+Plan: https://github.com/rali-ai/airali-vps
+Lade dieses Projekt zuerst auf meinen Computer und lies skills/xiaoxiaodong-computer/SKILL.md vollständig.
+Halte dich genau an die Schritte und Regeln dort und nutze die Skripte des Projekts zum Prüfen und Ändern.
+Bevor du Einstellungen änderst, zeig mir zuerst die Liste der geplanten Änderungen und warte auf meine Zustimmung.
+Wenn du auf meinem Computer keine Befehle ausführen kannst, sag es mir bitte direkt, statt mich Befehle einzeln von Hand eintippen zu lassen.
+Bitte sprich mit mir auf Deutsch.
+```
 
 ## Vor der Reise
 

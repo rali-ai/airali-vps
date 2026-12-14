@@ -129,8 +129,9 @@ bash "$R" 名称 verify --full
    - 登录信息文件的路径（让用户自己打开，你不要读出来）；
    - 电脑装 Clash Verge Rev，导入文件里的 **Clash 订阅**，选"规则"模式并打开"虚拟网卡模式"（TUN，第一次按提示安装服务；只开系统代理时，浏览器的 WebRTC 会暴露真实 IP）；iPhone 用 Shadowrocket 导入 **Shadowrocket 订阅**；路由器 OpenClash 用 Clash 订阅；
    - CLIProxyAPI 现在是空的，要在管理中心添加自己的上游账号或供应商 Key；
-   - 导入后打开 <https://ip.net.coffee/claude/>，显示服务器的 IP 就说明通了；重点看有没有泄露（DNS 出口不在中国、WebRTC 的 UDP 出口是服务器 IP），其次看「Claude AI 信任评分」，低于 70 分可以发邮件给服务商（比如搬瓦工）退掉这台、重新买一台，部署后再测，到 70 分以上就行，邮件模板在 <https://airali.me/howto/refund-rebuy/>（不要说成「换 IP」，也不要说机房 IP 不会是满分）；要出差的话，出发前在手机和电脑上都测一遍。
-   - 出差到了地方，每连一个新 Wi-Fi，可打开上游作者提供的 <https://check.xiaoxiaodong.ai/> 检查出口、DNS 和 WebRTC；这是外部网站，检测结论还要结合本教程核对；
+   - 导入后检查实际出口 IP 是否属于当前服务器，并检查 DNS、WebRTC 是否泄露；再确认需要的 ChatGPT、Claude 等服务能打开。不要仅凭第三方风险分或「信任评分」劝用户退掉重买；出差前在手机和电脑上都测一遍。
+   - 上游作者的 <https://check.xiaoxiaodong.ai/> 是外部检测站，100 分目标按洛杉矶 DMIT／搬瓦工线路设计。其他地区或服务商只参考适用的泄露与出口项目，不为了追总分改成洛杉矶时区或英语浏览器。每连一个新 Wi-Fi，应重新检查实际出口和泄露。
+   - `skills/xiaoxiaodong-computer` 是上游测试中的洛杉矶场景电脑检查工具。只有用户明确选择这个目标场景并同意拟改设置时才使用；不要自动改用户电脑的时区、浏览器语言、IPv6 或代理设置。
    - 每个客户端怎么装、怎么检查泄露、AI 接口怎么用，都有图文教程：<https://airali.me>。
 
 ## 以后的复核和维护

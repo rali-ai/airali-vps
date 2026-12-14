@@ -2,67 +2,69 @@
 layout: ../../layouts/Guide.astro
 step: 5
 need: 已经连上的客户端
-description: 确认流量真的走了你的服务器，并且没有 DNS 泄露和 WebRTC 泄露。
+description: 检查出口 IP、DNS 和 WebRTC 泄露；洛杉矶线路可选用上游的网络自检。
 ---
 import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
 import Q from "../../components/Q.astro";
-import Shot from "../../components/Shot.astro";
+import Copy from "../../components/Copy.astro";
 
 ## 这一步做什么
 
-用两个检测网页确认三件事：
+在已经连上客户端的设备上，先核对出口 IP 是否为你正在使用的服务器，并检查 DNS 和 WebRTC 是否泄露。上游作者另提供 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)；它按洛杉矶本地用户给出 100 分制结果：
 
-1. 网站看到的是你服务器的 IP；
-2. 没有 <Term k="DNS 泄露" />；
-3. 没有 <Term k="WebRTC" /> 泄露。
+1. <Term k="DNS 泄露" text="DNS" /> 没有泄露，且能查到 IP；
+2. <Term k="WebRTC" /> 没有泄露，且能查到 IP；
+3. 时区是洛杉矶；
+4. 浏览器第一语言是英语；
+5. IPv6 已禁用；
+6. 出口 IP 在洛杉矶；
+7. 线路是 DMIT 或搬瓦工；
+8. ChatGPT 和 Claude 都能打开（走不走同一个节点都行）；
+9. 定位已关闭。网页不会读你的定位，关好后自己点「我已关闭定位」。
 
-手机和电脑都要测一遍。
-
-<Callout type="tip" title="可选：上游作者的网络自检">
-上游作者提供了 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/) 网络自检，可检查出口、DNS、WebRTC、时区和语言。它是外部网站；使用前请自行确认其结果与下面的检测网页一致。以后出差每连一个新 Wi-Fi，也可以用它复查。
+<Callout type="warn" title="外部检测站的适用范围">
+该站由上游作者运营，本站没有运营或核实其数据处理方式。100 分目标针对洛杉矶 DMIT／搬瓦工线路。使用其他地区或服务商时，只参考 DNS、WebRTC 和出口 IP 等适用项目；不要为了追总分改成洛杉矶时区或英语浏览器。
 </Callout>
 
-## 1. 看出口 IP 和泄露情况
+没通过的项目会显示相应提示。任何设置都应先确认其对你当前网络和设备的影响。
 
-在已经连上客户端的设备上，用浏览器打开 [ip.net.coffee/claude/](https://ip.net.coffee/claude/)。
+## 1. 电脑上测
 
-| 看哪里 | 应该是什么 |
-|---|---|
-| Claude AI 出口 IP | 你服务器的 IP（登录信息文件里的「服务器 IP」） |
-| 地区 | 服务器所在的国家和城市 |
-| DNS 泄露检测 | DNS 出口不在中国 |
-| WebRTC UDP 泄露检测（电脑上看） | UDP 出口是你服务器的 IP |
-
-<Shot src="ip-net-coffee.webp" w={982} h={832} alt="ip.net.coffee/claude 检测结果示例" caption="检测结果示例：红框依次是 Claude 看到的出口 IP、DNS 泄露状态、WebRTC 的 UDP 出口。图中的 IP 已换成示例地址 203.0.113.10，个人信息已隐藏。" />
+打开 [check.xiaoxiaodong.ai](https://check.xiaoxiaodong.ai/)，等它跑完：
 
 <Callout type="ok">
-出口 IP 是你的服务器 IP，DNS 出口和 WebRTC 出口都不在中国。
+如果使用目标洛杉矶线路，100 分表示检测站的这套洛杉矶场景项目都已通过。
 </Callout>
 
-**重点是上面的泄露检测**，其次看「Claude AI 信任评分」。低于 70 分的话，可以发邮件给服务商（比如搬瓦工）退掉这台，重新买一台（邮件模板见 [退掉服务器、重新买一台](/howto/refund-rebuy/)），部署好再测一次，到 70 分以上就行。
+没到 100 分，先看前两项：**DNS 和 WebRTC 泄露最要紧**。其他项目是否适用，要结合你的服务器地区与使用目的判断。
 
-## 2. 再确认一次 WebRTC（电脑）
+## 2. 手机上也测一遍
 
-打开 [browserleaks.com/webrtc](https://browserleaks.com/webrtc)，看两处：
+手机上用 Safari 或 Chrome 打开同一个网址。手机只用来上网的话，主要看三项：DNS 没有泄露、WebRTC 没有泄露、出口 IP 是你的服务器。
 
-- 「RTCPeerConnection」后面是 ✔（说明 WebRTC 正常可用）；
-- 「Public IP Address」是你服务器的 IP。
-
-<Shot src="browserleaks-webrtc.webp" w={931} h={139} alt="browserleaks WebRTC 检测结果示例" caption="browserleaks 的两处：RTCPeerConnection 是 ✔，Public IP Address 是服务器 IP（图中换成了示例地址）。" />
-
-<Callout type="no" title="不要用禁用 WebRTC 来「修复」">
-如果这里显示国内 IP，正确的修法是打开 Clash Verge 的「虚拟网卡模式」。不要装禁用 WebRTC 的浏览器扩展，那样网页的视频和语音会坏掉。详细步骤见 [查 WebRTC 泄露](/howto/webrtc-leak/)。
+<Callout type="tip" title="手机上要用 AI 工具？">
+要在手机上用 ChatGPT、Claude 这类 AI 工具，也要检查出口、DNS、WebRTC 和服务实际能否打开。洛杉矶目标线路可进一步按检测站的 100 分场景检查；其他地区不以总分判断可用性。
 </Callout>
-
-## 3. 手机上也测一遍
-
-手机上用 Safari 或 Chrome 打开 [ip.net.coffee/claude/](https://ip.net.coffee/claude/)，出口 IP 同样应该是你服务器的 IP。
 
 <Callout type="warn" title="出差前一定要做">
-出发前在手机和电脑上都测一遍，两个节点（Reality 和 TLS）都切换着试一下。到了网络受限的地方再发现问题，就很难处理了。
+出发前在手机和电脑上都测一遍，两个节点（Reality 和 TLS）都切换着试一下。到了地方每连一个新 Wi-Fi，也先测一遍。到了网络受限的地方再发现问题，就很难处理了。
 </Callout>
+
+## 洛杉矶目标线路：可选的电脑检查工具
+
+<Callout type="tip" title="测试中">
+上游的 `xiaoxiaodong-computer` 仍在测试中，针对洛杉矶场景。若确实使用该线路，可以把下面的话发给 Codex。它应先列出拟改设置及影响，等你同意后再动手；Clash Verge 要先自己装好并导入订阅。
+</Callout>
+
+<Copy id="computer" title="复制给 AI 的话" code={`我使用洛杉矶 DMIT／搬瓦工线路。请按上游 xiaoxiaodong-computer 的测试方案检查这台电脑，先说明每项拟改设置的影响，得到我同意后再操作。
+
+方案地址：https://github.com/rali-ai/airali-vps
+请先把这个项目下载到本机，完整阅读 skills/xiaoxiaodong-computer/SKILL.md，
+严格按里面的步骤和规则，用项目里的脚本检查和修改。
+改任何设置之前，先把要改的清单告诉我，等我同意。
+如果你不能在我的电脑上执行命令，请直接告诉我，不要让我一条条手动敲命令。`} />
 
 ## 卡住了？
 
@@ -72,19 +74,27 @@ import Shot from "../../components/Shot.astro";
 <Q q="出口 IP 是别的国外 IP，不是我的服务器？">
 你的设备可能同时开着别的代理或 VPN，或者家里的路由器也装了代理。先关掉其他代理再测。
 </Q>
-<Q q="DNS 检测里有中国的 DNS？">
-先在客户端里「更新」一次订阅，拿到最新规则（方案已经修过这个问题）。还有的话，看 [查 DNS 泄露](/howto/dns-leak/)。
+<Q q="弹出「和小小东方案不配套」？">
+检测站发现你的出口不是洛杉矶 DMIT／搬瓦工线路。如果你的服务器本来就在其他地区或属于其他服务商，这项提示是预期结果；核对出口 IP 是否属于你正在使用的服务器即可。
 </Q>
-<Q q="WebRTC 显示国内 IP？">
-多半是只开了系统代理、没开虚拟网卡模式。按 [打开虚拟网卡模式（TUN）](/howto/clash-verge-tun/) 打开，再完全退出浏览器重新打开测试。
+<Q q="DNS 那一项没过？">
+先在客户端里「更新」一次订阅，拿到最新规则（方案已经修过这个问题）。还没过，看 [查 DNS 泄露](/howto/dns-leak/)。
 </Q>
+<Q q="WebRTC 那一项没过？">
+多半是只开了系统代理、没开虚拟网卡模式。按 [打开虚拟网卡模式（TUN）](/howto/clash-verge-tun/) 打开，再完全退出浏览器重新打开测试。不要装禁用 WebRTC 的浏览器扩展来「修复」：那样这一项也过不了，网页的视频和语音还会坏掉。
+</Q>
+<Q q="时区那一项没过？">
+只有你明确要使用洛杉矶目标场景时，才考虑把电脑时区改成洛杉矶：
 
-<Q q="信任评分低于 70？">
-泄露都没问题、只是评分低，说明这个 IP 本身的口碑一般。可以发邮件给服务商（比如搬瓦工）退掉这台，重新买一台（邮件模板见 [退掉服务器、重新买一台](/howto/refund-rebuy/)），部署好再测一次，到 70 分以上就行。
+- **Mac**：苹果菜单 >「系统设置」>「通用」>「日期与时间」，关掉「使用你的当前位置自动设定时区」，在下面的城市栏输入 Los Angeles，按 Return 键。
+- **Windows**：开始 >「设置」>「时间和语言」>「日期和时间」，关掉「自动设置时区」，「时区」选「(UTC-08:00) 太平洋时间(美国和加拿大)」，**再打开「自动调整为夏令时」**。
+
+Windows 上「自动调整为夏令时」关着的话，时区选对了也过不了：检测站会显示「时区是 Etc/GMT+8，少了夏令时」。这时浏览器读到的是一个固定的 UTC−8，冬天和洛杉矶同一个钟点，夏天差一小时，洛杉矶本地人的浏览器不会是这样。
+
+改完把浏览器完全退出再打开（Windows 连任务栏右下角托盘里的也要退出），再点「重新检测」。
 </Q>
 
 <Checkpoint id="step5" items={[
-  "电脑上，ip.net.coffee/claude 显示的出口 IP 是我的服务器",
-  "电脑上，DNS 出口和 WebRTC 出口都不在中国，RTCPeerConnection 是 ✔",
-  "手机上，出口 IP 也是我的服务器",
+  "电脑上，出口 IP 属于当前服务器，DNS 和 WebRTC 没有泄露；洛杉矶目标线路可选做上游 100 分检测",
+  "手机上，DNS 和 WebRTC 没有泄露，出口 IP 是我的服务器；需要的 AI 服务能打开",
 ]} />

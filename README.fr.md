@@ -86,9 +86,11 @@ git clone https://github.com/rali-ai/airali-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R airali-vps/skills/airali-vps ~/.claude/skills/
 cp -R airali-vps/skills/airali-vps ~/.codex/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.codex/skills/
 ```
 
-Ensuite, il suffit de dire à l'IA « utilise airali-vps pour configurer mon nouveau serveur » et elle vous demandera les informations.
+Ensuite, il suffit de dire à l'IA « utilise airali-vps pour configurer mon nouveau serveur » et elle vous demandera les informations. Pour que votre ordinateur atteigne 100 points au Test réseau XXD, dites simplement « utilise xiaoxiaodong-computer pour régler mon ordinateur et obtenir 100 points » (en test).
 
 </details>
 
@@ -99,7 +101,24 @@ Ensuite, il suffit de dire à l'IA « utilise airali-vps pour configurer mon nou
 - **Routeur (OpenClash)** : la même URL d'abonnement Clash fonctionne, tous les appareils de la maison passent par la ligne. Ajoutez-la dans l'abonnement de configuration (n'importez pas le fichier YAML, sinon la consommation ne s'affiche pas et les règles ne se mettent pas à jour), désactivez la conversion d'abonnement en ligne et utilisez le cœur Meta.
 - **Vous utilisez déjà v2rayN (Windows / Mac / Linux)** : ça fonctionne, mais seulement en solution de repli. Importez l'URL de la ligne « Shadowrocket (iPhone) » (pas celle de Clash), choisissez le routage « contourner la Chine continentale » et activez TUN contre les fuites WebRTC. Cet abonnement ne contient que les nœuds, sans les règles IA ni WeChat en direct : sur ordinateur, Clash Verge Rev reste recommandé. Voir le [guide v2rayN](https://airali.me/en/howto/v2rayn/) (en anglais).
 
-Ouvrez ensuite <https://ip.net.coffee/claude/>. Si l'IP de votre serveur s'affiche, vous êtes connecté.
+Ouvrez ensuite le Test réseau XXD sur <https://check.xiaoxiaodong.ai/?lang=fr>. En une quinzaine de secondes, il vérifie si votre connexion ressemble à celle d'un utilisateur local à Los Angeles, sur 100 points. Le plus important est qu'il n'y ait aucune fuite : les deux critères « Aucune fuite DNS et son IP est détectée » et « Aucune fuite WebRTC et son IP est détectée » doivent obtenir leurs points (vérifiez WebRTC sur ordinateur).
+
+> Ce site de vérification externe appartient à l’auteur du projet d’origine. Le score de 100 vise un serveur DMIT/BandwagonHost à Los Angeles. Ailleurs, vérifiez le DNS, WebRTC et l’IP de sortie réelle ; ne changez pas de fuseau horaire pour gagner des points.
+
+<p align="center"><a href="https://check.xiaoxiaodong.ai/?lang=fr"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-fr-dark.svg"><img src="docs/readme/check-fr-light.svg" width="480" alt="Optional Los Angeles network check · upstream external site"></picture></a></p>
+
+**Pas encore 100 points et pas envie de tout régler vous-même ? (En test)** Si Codex est installé sur votre ordinateur, envoyez-lui le texte ci-dessous. Il vérifie d'abord votre configuration, vous liste ce qu'il faut changer et attend votre accord avant d'agir : il modifie lui-même le fuseau horaire, la langue principale du navigateur et l'IPv6 du système ; pour les options de Clash Verge et la localisation, vous cliquez vous-même et il vous indique où cliquer ; enfin, vous confirmez le score sur le Test réseau XXD. Installez d'abord Clash Verge et importez l'abonnement vous-même.
+
+```text
+Merci de configurer mon ordinateur selon le plan « airali VPS » pour obtenir 100 points au Test réseau XXD.
+
+Plan : https://github.com/rali-ai/airali-vps
+Téléchargez d'abord ce projet sur mon ordinateur, lisez entièrement skills/xiaoxiaodong-computer/SKILL.md,
+suivez exactement ses étapes et ses règles, et utilisez les scripts du projet pour vérifier et modifier les réglages.
+Avant de modifier quoi que ce soit, donnez-moi d'abord la liste des réglages à changer et attendez mon accord.
+Si vous ne pouvez pas exécuter de commandes sur mon ordinateur, dites-le-moi directement et ne me demandez pas de taper des commandes une par une.
+Parlez-moi en français, s'il vous plaît.
+```
 
 ## Avant de partir
 

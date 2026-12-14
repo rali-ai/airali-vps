@@ -4,7 +4,7 @@ slug: install-skill
 time: 2 minutes
 for: People who set up servers often
 step: 1
-description: Install airali-vps as a Claude Code / Codex skill, so one sentence sets up a new server.
+description: Install the airali-vps server setup skill; the upstream Los Angeles computer check is optional.
 ---
 import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
@@ -17,6 +17,8 @@ import Checkpoint from "../../../components/Checkpoint.astro";
 
 With the skill installed you don't need to paste a long message each time. Just tell the AI "use airali-vps to set up my new server", and it asks for the server details itself.
 
+The upstream `xiaoxiaodong-computer` skill is still in testing and targets a Los Angeles DMIT/BandwagonHost profile. VPSs in other regions do not need its 100-point target. Review any proposed computer changes before using it.
+
 **Not needed the first time**: step 3's message tells the AI to download the setup itself.
 
 ## Install
@@ -26,9 +28,11 @@ Run this once in the terminal:
 <Copy id="skill" lang="bash" title="Download the setup and install it as a skill" code={`git clone https://github.com/rali-ai/airali-vps.git
 mkdir -p ~/.claude/skills ~/.codex/skills
 cp -R airali-vps/skills/airali-vps ~/.claude/skills/
-cp -R airali-vps/skills/airali-vps ~/.codex/skills/`} />
+cp -R airali-vps/skills/airali-vps ~/.codex/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.codex/skills/`} />
 
-If you only use one AI assistant, you can skip the other `cp` line.
+If you only use one AI assistant, you can skip the `cp` lines for the other folder. The two `xiaoxiaodong-computer` lines are optional; installing the skill does not change your computer by itself.
 
 ## Updating later
 
@@ -36,7 +40,9 @@ When the setup changes, pull the latest version in the downloaded folder and cop
 
 <Copy id="skill-up" lang="bash" title="Update the skill" code={`cd airali-vps && git pull && cd ..
 cp -R airali-vps/skills/airali-vps ~/.claude/skills/
-cp -R airali-vps/skills/airali-vps ~/.codex/skills/`} />
+cp -R airali-vps/skills/airali-vps ~/.codex/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.claude/skills/
+cp -R airali-vps/skills/xiaoxiaodong-computer ~/.codex/skills/`} />
 
 <Callout type="ok">
 Reopen the AI assistant and say "use airali-vps to check my server" — it recognises the skill.
